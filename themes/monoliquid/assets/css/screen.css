@@ -364,7 +364,7 @@ iframe[src*="announcement-bar"] {
 }
 
 .site-header--nav-hidden .site-nav {
-  margin-bottom: -36px;
+  margin-bottom: calc(-1 * var(--nav-height, 36px));
   transform: translateY(-100%);
 }
 
@@ -1624,9 +1624,13 @@ iframe[src*="announcement-bar"] {
     white-space: normal;
   }
 
-  .site-nav {
-    align-items: flex-start;
-    flex-direction: column;
+  .site-nav,
+  .site-nav .nav {
+    height: auto;
+  }
+
+  .site-nav li {
+    height: 36px;
   }
 
   .post-card__body {

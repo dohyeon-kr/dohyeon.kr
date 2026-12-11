@@ -11,6 +11,12 @@
     return;
   }
 
+  if (window.ResizeObserver) {
+    new ResizeObserver(function () {
+      nav.style.setProperty('--nav-height', nav.offsetHeight + 'px');
+    }).observe(nav);
+  }
+
   var lastY = Math.max(window.scrollY || 0, 0);
   var navHidden = header.classList.contains('site-header--nav-hidden');
   var directionStartY = lastY;
