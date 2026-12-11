@@ -836,7 +836,7 @@ class VisitHandler(BaseHTTPRequestHandler):
                 "/ghost/api/admin/users/me/?include=roles",
                 headers={
                     "Cookie": cookie,
-                    "Host": "blog.dohyeon.kr",
+                    "Host": "dohyeon.kr",
                     "X-Forwarded-Proto": "https",
                     "User-Agent": self.headers.get("User-Agent", "comment-admin"),
                 },
@@ -870,7 +870,7 @@ class VisitHandler(BaseHTTPRequestHandler):
         return payload if isinstance(payload, dict) else None
 
     def _valid_origin(self) -> bool:
-        return self.headers.get("Origin") == "https://blog.dohyeon.kr"
+        return self.headers.get("Origin") == "https://dohyeon.kr"
 
     def do_GET(self) -> None:  # noqa: N802
         if self._path() == "/healthz":

@@ -105,7 +105,7 @@ export async function processPost(post, {ghost, planPost, render, outputDir, app
 }
 
 async function main() {
-  const ghost = new GhostClient({url: process.env.GHOST_URL || 'https://blog.dohyeon.kr', key: process.env.GHOST_ADMIN_API_KEY});
+  const ghost = new GhostClient({url: process.env.GHOST_URL || 'https://dohyeon.kr', key: process.env.GHOST_ADMIN_API_KEY});
   const posts = process.env.GHOST_POST_ID ? [await ghost.getPost(process.env.GHOST_POST_ID)] : await ghost.candidates(process.env.GHOST_FEATURE_IMAGES_SINCE);
   if (!posts.some(post => eligible(post))) { console.log('No eligible posts without a feature image.'); return; }
   const [{default: OpenAI}, {zodTextFormat}, {renderFeatureImage}] = await Promise.all([import('openai'), import('openai/helpers/zod'), import('./render-feature-image.mjs')]);

@@ -5,7 +5,7 @@ import time
 from html.parser import HTMLParser
 from urllib.request import Request, urlopen
 
-BASE = 'https://blog.dohyeon.kr'
+BASE = 'https://dohyeon.kr'
 
 
 class Page(HTMLParser):
@@ -33,7 +33,7 @@ class Page(HTMLParser):
 def read(path, body=None):
     from urllib.parse import urljoin, urlsplit
     url = urljoin(BASE, path)
-    if urlsplit(url).netloc != 'blog.dohyeon.kr':
+    if urlsplit(url).netloc != 'dohyeon.kr':
         raise RuntimeError('Unexpected asset origin')
     headers = {'Cache-Control': 'no-cache', 'User-Agent': 'DLOG-deploy-verification'}
     if body is not None:

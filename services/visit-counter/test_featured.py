@@ -79,7 +79,7 @@ class FeaturedTest(unittest.TestCase):
         try:
             conn = HTTPConnection(*server.server_address)
             conn.request('POST', '/api/visit/featured', json.dumps({'candidates': [candidate('post')]}),
-                         {'Content-Type': 'application/json', 'Origin': 'https://blog.dohyeon.kr'})
+                         {'Content-Type': 'application/json', 'Origin': 'https://dohyeon.kr'})
             response = conn.getresponse()
             self.assertEqual(response.status, 200)
             self.assertEqual(json.loads(response.read())['posts'][0]['views'], 1)

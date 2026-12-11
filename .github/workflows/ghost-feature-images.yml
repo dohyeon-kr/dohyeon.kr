@@ -35,7 +35,7 @@ jobs:
         run: npm --prefix shorts install --ignore-scripts --no-audit --no-fund
       - name: Generate missing feature diagrams
         env:
-          GHOST_URL: https://blog.dohyeon.kr
+          GHOST_URL: https://dohyeon.kr
           GHOST_ADMIN_API_KEY: ${{ secrets.GHOST_ADMIN_API_KEY }}
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
           SHORTS_TEXT_MODEL: ${{ vars.SHORTS_TEXT_MODEL }}

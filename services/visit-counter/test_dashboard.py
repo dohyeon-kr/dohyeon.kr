@@ -102,7 +102,7 @@ class DashboardTest(unittest.TestCase):
                 comment, _ = self.store.create_comment('post', '', 'hello')
                 path = '/ghost/api/comments-admin/' + comment['id']
                 self.assertEqual(call('POST', path, '{"action":"hide"}', {'Content-Type':'application/json','Origin':'https://evil.test'})[0], 401)
-                self.assertEqual(call('POST', path, '{"action":"hide"}', {'Content-Type':'application/json','Origin':'https://blog.dohyeon.kr'})[0], 200)
+                self.assertEqual(call('POST', path, '{"action":"hide"}', {'Content-Type':'application/json','Origin':'https://dohyeon.kr'})[0], 200)
         finally:
             server.shutdown()
             server.server_close()
