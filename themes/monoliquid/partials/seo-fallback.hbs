@@ -1,0 +1,95 @@
+{{!--
+    Fills in only the tags {{ghost_head}} leaves out, so each stays unique.
+    The conditions mirror Ghost's own meta lookups (core/frontend/meta).
+    Paginated archives are skipped: Ghost omits these tags there on purpose.
+--}}
+{{#is "post, page"}}
+    {{#unless (meta_description)}}
+        {{#post}}
+            {{#if excerpt}}
+                <meta name="description" content="{{excerpt words="30"}}">
+            {{/if}}
+        {{/post}}
+    {{/unless}}
+{{/is}}
+{{#is "paged"}}
+{{else}}
+    {{#is "tag"}}
+        {{#unless (meta_description)}}
+            {{#tag}}
+                <meta name="description" content="{{@site.title}}에서 ‘{{name}}’ 태그가 붙은 글을 모았습니다.">
+                {{#if og_description}}
+                {{else if @site.meta_description}}
+                {{else}}
+                    <meta property="og:description" content="{{@site.title}}에서 ‘{{name}}’ 태그가 붙은 글을 모았습니다.">
+                {{/if}}
+                {{#if twitter_description}}
+                {{else if @site.meta_description}}
+                {{else}}
+                    <meta name="twitter:description" content="{{@site.title}}에서 ‘{{name}}’ 태그가 붙은 글을 모았습니다.">
+                {{/if}}
+            {{/tag}}
+        {{/unless}}
+        {{#tag}}
+            {{#if og_image}}
+            {{else if feature_image}}
+            {{else if @site.cover_image}}
+            {{else}}
+                {{> "seo-og-image"}}
+            {{/if}}
+            {{#if twitter_image}}
+            {{else if feature_image}}
+            {{else if @site.cover_image}}
+            {{else}}
+                {{> "seo-twitter-image"}}
+            {{/if}}
+        {{/tag}}
+    {{/is}}
+    {{#is "author"}}
+        {{#unless (meta_description)}}
+            {{#with author}}
+                <meta name="description" content="{{@site.title}}에 실린 {{name}}의 글을 모았습니다.">
+                {{#unless @site.meta_description}}
+                    <meta property="og:description" content="{{@site.title}}에 실린 {{name}}의 글을 모았습니다.">
+                    <meta name="twitter:description" content="{{@site.title}}에 실린 {{name}}의 글을 모았습니다.">
+                {{/unless}}
+            {{/with}}
+        {{/unless}}
+        {{#with author}}
+            {{#unless cover_image}}
+                {{> "seo-og-image"}}
+                {{> "seo-twitter-image"}}
+            {{/unless}}
+        {{/with}}
+    {{/is}}
+    {{#is "home"}}
+        {{#if @site.og_image}}
+        {{else if @site.cover_image}}
+        {{else}}
+            {{> "seo-og-image"}}
+        {{/if}}
+        {{#if @site.twitter_image}}
+        {{else if @site.cover_image}}
+        {{else}}
+            {{> "seo-twitter-image"}}
+        {{/if}}
+    {{/is}}
+    {{#is "page"}}
+        {{#post}}
+            {{#if og_image}}
+            {{else if feature_image}}
+            {{else if @site.og_image}}
+            {{else if @site.cover_image}}
+            {{else}}
+                {{> "seo-og-image"}}
+            {{/if}}
+            {{#if twitter_image}}
+            {{else if feature_image}}
+            {{else if @site.twitter_image}}
+            {{else if @site.cover_image}}
+            {{else}}
+                {{> "seo-twitter-image"}}
+            {{/if}}
+        {{/post}}
+    {{/is}}
+{{/is}}
