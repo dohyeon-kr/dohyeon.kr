@@ -388,3 +388,10 @@ Ghost's supported production database is MySQL 8. Before treating this as a real
 production blog, migrate the compose file to MySQL 8 and set
 `GHOST_NODE_ENV=production`. Database migration is managed separately from the deployment workflow; the
 current SQLite setup can receive verified theme and service updates.
+
+## Visit-record notice
+
+`https://dohyeon.kr/privacy/` is the static page `themes/monoliquid/assets/privacy/index.html`,
+mapped by the Nginx site config. It covers the portfolio, JUDO STUDIO, the blog and the link page.
+Its switch sets the `metrics_optout=1` cookie for `dohyeon.kr`, which the service metrics client
+reads on every site. Update the page whenever collected fields, retention or log rotation change.
