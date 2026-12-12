@@ -4,12 +4,20 @@
    - Sends page_view with the fixed path only (no query, hash, referrer or title).
    - Clicks: <a data-metrics-event="link_click" data-metrics-props='{"link":"blog"}'>.
    - Code: window.serviceMetrics?.track('inquiry_submit', {topic: 'website'}).
+   - Off when the visitor chose so at https://dohyeon.kr/privacy/ (cookie metrics_optout=1 on dohyeon.kr).
    - user_hash = sha256("<service>:" + random browser UUID). The UUID never leaves the browser.
    Failures and slow responses are ignored; nothing here may affect the page. */
 (() => {
   try {
     const { service, host, key } = document.currentScript?.dataset || {};
     if (!service || !key || location.hostname !== host || window.serviceMetrics) return;
+    const optedOut = () => /(?:^|;\s*)metrics_optout=1(?:;|$)/.test(document.cookie);
+    if (optedOut()) {
+      // Renew the choice and drop the id stored before it was made.
+      document.cookie = 'metrics_optout=1; Path=/; Max-Age=34560000; SameSite=Lax; Domain=dohyeon.kr; Secure';
+      localStorage.removeItem(service + '.visitor.v1');
+      return;
+    }
     if (!window.crypto?.subtle || !window.fetch) return;
     const endpoint = 'https://metrics.dohyeon.kr/e';
     const uuid = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/;
@@ -40,6 +48,7 @@
     function flush(leaving) {
       clearTimeout(timer);
       timer = undefined;
+      if (optedOut()) pending = []; // Switched off in another tab.
       if (!pending.length) return;
       const body = JSON.stringify({ key, events: pending.splice(0, 50) });
       try {
