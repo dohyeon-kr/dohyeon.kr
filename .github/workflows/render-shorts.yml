@@ -125,7 +125,7 @@ jobs:
           SHORTS_TTS_VOICE: ${{ vars.SHORTS_TTS_VOICE }}
           SHORTS_TTS_RATE: 1.25
         run: node shorts/scripts/render.mjs "${MANIFEST}" --prepare-audio
-      - uses: actions/upload-artifact@65c4c4a1ddee5b72f698fdd19549f0f0fb45cf08 # v4
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v4
         if: always()
         with:
           name: shorts-narration-${{ github.run_id }}
@@ -261,7 +261,7 @@ jobs:
       # emergency bundle when paid TTS preparation itself fails.
       - name: Preserve failed audio recovery bundle
         if: ${{ failure() && steps.audio.outcome == 'failure' }}
-        uses: actions/upload-artifact@65c4c4a1ddee5b72f698fdd19549f0f0fb45cf08 # v4
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v4
         with:
           name: shorts-audio-recovery-${{ github.run_id }}-${{ github.run_attempt }}
           path: shorts/.cache/audio/*
