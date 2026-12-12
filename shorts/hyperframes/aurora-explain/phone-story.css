@@ -1,0 +1,71 @@
+/* Continuous "one phone grows with every message" stage. App screens are drawn at 390x844 and scaled. */
+@font-face{font-family:'Nanum Myeongjo App';src:url('./media/nanum-myeongjo-subset.woff2')}
+.ps{padding:0}
+.ps .ax-orb--a{left:-240px;top:420px;opacity:.26}
+.ps-heads{position:absolute;left:84px;right:84px;top:232px;height:176px;z-index:9}
+.ps-head{position:absolute;left:0;top:0;margin:0;font-size:80px;line-height:1.1;letter-spacing:-.045em;font-weight:800;white-space:pre-line;opacity:0}
+/* Three lines must still clear the phone, which starts at 502px. */
+.ps-head--tall{font-size:72px}
+.ps-clocks{position:absolute;left:84px;right:84px;top:424px;height:44px;z-index:9}
+.ps-clock{position:absolute;left:0;top:0;display:flex;gap:16px;align-items:center;font-size:33px;line-height:44px;font-weight:700;color:var(--ax-cyan);white-space:nowrap;opacity:0;font-variant-numeric:tabular-nums}
+.ps-clock em{font-style:normal;color:#c3c8db;font-weight:600}
+.ps-stage{position:absolute;left:0;right:0;top:496px;height:764px;overflow:hidden;z-index:2;-webkit-mask-image:linear-gradient(180deg,#000 0,#000 88%,transparent 100%);mask-image:linear-gradient(180deg,#000 0,#000 88%,transparent 100%)}
+.ps-phone{position:absolute;left:260px;top:6px;width:560px;height:1189px;border-radius:82px;background:#0a0c16;border:3px solid rgba(206,216,255,.42);box-shadow:inset 0 0 0 9px #05060c,0 0 90px rgba(84,220,255,.1);transform-origin:0 0}
+.ps-glow{position:absolute;inset:-3px;border-radius:84px;border:4px solid var(--ax-cyan);box-shadow:0 0 70px rgba(84,220,255,.55),inset 0 0 60px rgba(84,220,255,.28);opacity:0;z-index:20}
+.ps-view{position:absolute;left:9px;top:9px;width:536px;height:1165px;border-radius:70px;overflow:hidden;background:linear-gradient(170deg,#0d1020,#05060c 60%)}
+.ps-zoom{position:absolute;inset:0;transform-origin:0 0}
+.ps-screen{position:absolute;inset:0;opacity:0;overflow:hidden}
+.ps-screen>img{position:absolute;left:0;top:0;width:536px;height:1165px;object-fit:cover}
+.ps-app{position:absolute;left:0;top:0;width:390px;height:847px;transform:scale(1.3744);transform-origin:0 0;background:#fffefb;color:#263657;letter-spacing:-.3px}
+.ps-app [data-part]{opacity:0}
+.ps-app .my{font-family:'Nanum Myeongjo App',serif;font-weight:400}
+.ps-island{position:absolute;left:196px;top:17px;width:144px;height:41px;border-radius:30px;background:#000;z-index:15}
+.pa-head{position:absolute;left:0;right:0;top:46px;height:60px;border-bottom:1px solid #d9dfe9}
+.pa-word{position:absolute;left:22px;top:13px;font-size:25px;line-height:34px;letter-spacing:-1.5px}
+.pa-ticket{position:absolute;right:22px;top:14px;height:32px;padding:0 12px;border-radius:20px;background:#e9eefb;color:#314b85;font-size:13px;font-weight:700;display:flex;gap:6px;align-items:center}
+.pa-title{position:absolute;left:22px;top:130px;font-size:34px;line-height:46px;letter-spacing:-1.7px}
+.pa-tag{position:absolute;left:22px;top:179px;font-size:14px;line-height:22px;color:#56647a}
+.pa-card{position:absolute;left:22px;right:22px;top:218px;height:254px;border:1px solid #bdcae2;border-radius:5px;background:#edf2fd}
+.pa-card i{position:absolute;left:20px;top:36px;width:42px;height:4px;border-radius:2px;background:#a04d59}
+.pa-card img{position:absolute;right:20px;top:20px;width:76px;height:76px}
+.pa-card b{position:absolute;left:20px;top:47px;font-size:23px;line-height:34px;letter-spacing:-.8px}
+.pa-card p{position:absolute;left:20px;top:109px;margin:0;font-size:16px;line-height:25px}
+.pa-card small{position:absolute;left:20px;top:148px;font-size:14px;line-height:22px;color:#56647a}
+.pa-btn{position:absolute;left:20px;right:20px;top:182px;height:50px;border-radius:7px;background:#314b85;color:#fff;display:flex;align-items:center;justify-content:center;gap:8px;font-size:16px;font-weight:700}
+.pa-read{position:absolute;left:22px;right:22px;top:498px}
+.pa-read b{display:block;font-size:23px;line-height:34px;letter-spacing:-.8px}
+.pa-read span{display:block;margin-top:9px;font-size:14px;line-height:22px;color:#56647a}
+.pa-mailbox{position:absolute;left:0;right:0;top:222px;height:260px;color:#33302d}
+.pa-mailbox img{position:absolute;left:113px;top:0;width:164px;height:164px;border-radius:18px}
+.pa-mailbox b{position:absolute;left:0;right:0;top:172px;text-align:center;font-size:23px;line-height:34px;letter-spacing:-.8px}
+.pa-mailbox p{position:absolute;left:22px;right:22px;top:222px;margin:0;display:flex;justify-content:space-between;border-bottom:1px solid #d9dfe9;padding-bottom:10px;font-size:15px;line-height:24px}
+.pa-mailbox p strong{color:#7a3a2b;font-size:14px}
+.pa-letter{position:absolute;left:22px;right:22px;top:164px;height:312px;border:1px solid #bfc9dc;border-radius:5px;background:#fffefb}
+.pa-letter small{position:absolute;left:18px;top:26px;font-size:14px;line-height:20px;font-weight:700;color:#314b85}
+.pa-letter b{position:absolute;left:18px;top:52px;font-size:23px;line-height:34px;letter-spacing:-.8px}
+.pa-letter img{position:absolute;right:18px;top:18px;width:76px;height:76px}
+.pa-letter hr{position:absolute;left:18px;right:18px;top:113px;border:0;height:1px;background:#d9dfe9;margin:0}
+.pa-letter p{position:absolute;left:18px;right:14px;top:128px;margin:0;font-size:19px;line-height:33px;white-space:pre-line}
+.pa-back{position:absolute;left:18px;top:122px;font-size:14px;font-weight:700;color:#314b85}
+.pa-example{position:absolute;right:22px;top:122px;font-size:15px;font-weight:650;color:#56647a}
+.ps-iconscreen>img{filter:blur(22px) brightness(.5);transform:scale(1.15)}
+.ps-icons{position:absolute;left:108px;top:96px;width:320px;height:320px}
+.ps-icons img{position:absolute;inset:0;width:320px;height:320px;border-radius:72px;box-shadow:0 24px 60px rgba(0,0,0,.45);opacity:0}
+.ps-iconname{position:absolute;left:0;right:0;top:436px;text-align:center;font-size:36px;font-weight:650;color:#fff}
+.ps-bubbles{position:absolute;left:108px;right:108px;bottom:676px;z-index:6;height:0}
+.ps-bubble{position:absolute;right:0;bottom:0;max-width:850px;padding:24px 34px 26px;border-radius:40px 40px 12px 40px;background:linear-gradient(180deg,#8ceaff,#54d3f8);color:#03121b;font-size:43px;line-height:1.3;font-weight:750;letter-spacing:-.025em;box-shadow:0 18px 50px rgba(0,0,0,.5);opacity:0;transform-origin:100% 100%;word-break:keep-all}
+.ps-composer{position:absolute;left:108px;right:108px;bottom:542px;height:112px;border-radius:56px;background:#141728;border:2px solid rgba(214,224,255,.3);box-shadow:0 20px 50px rgba(0,0,0,.45);z-index:7}
+.ps-composer-focus{position:absolute;inset:-4px;border-radius:60px;border:4px solid var(--ax-cyan);box-shadow:0 0 54px rgba(84,220,255,.5);opacity:0}
+.ps-send{position:absolute;right:15px;bottom:15px;width:78px;height:78px;border-radius:50%;background:var(--ax-cyan);display:flex;align-items:center;justify-content:center}
+.ps-draft{position:absolute;left:40px;right:112px;bottom:26px;font-size:43px;line-height:56px;font-weight:700;letter-spacing:-.025em;word-break:keep-all;opacity:0}
+.ps-ch{position:relative;opacity:0}
+.ps-caret{position:absolute;left:100%;top:4%;width:5px;height:1.08em;margin-left:3px;border-radius:3px;background:var(--ax-cyan);opacity:0}
+.ps-idle{position:absolute;left:42px;bottom:28px;width:5px;height:54px;border-radius:3px;background:var(--ax-cyan);opacity:0}
+.ps-finale img{display:block;width:150px;height:150px;border-radius:34px;margin:26px 0 0}
+.ps-finale{position:absolute;left:84px;top:560px;width:470px;height:640px;z-index:5;opacity:0}
+.ps-finale time{display:block;font-size:32px;line-height:44px;font-weight:700;color:#c3c8db;margin:0 0 14px}
+.ps-finale p{display:inline-block;margin:0;padding:22px 32px 24px;border-radius:36px 36px 36px 12px;background:linear-gradient(180deg,#8ceaff,#54d3f8);color:#03121b;font-size:43px;line-height:1.25;font-weight:750;letter-spacing:-.025em}
+.ps-finale svg{display:block;margin:26px 0 26px 40px}
+.ps .ax-caption-zone{left:84px;right:84px;bottom:392px;height:128px}
+.ps .ax-caption{font-size:48px;max-width:912px;line-height:1.28}
+.ax-cta p{font-size:34px}.ax-cta-action{height:112px;font-size:46px;font-weight:750;color:#8ceaff}.ax-cta-kicker{display:none}

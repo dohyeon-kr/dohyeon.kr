@@ -30,3 +30,13 @@ Dark explanation-first HyperFrames theme.
 - `objectMotions` animate semantic objects independently of diagram geometry. Use `pop` for a new field, `grow` for accumulating requirements, `pulse` for emphasis, and `settle` for a short corrective arrival.
 - Do not reset camera framing between focus changes. The feeling should be one continuous camera travelling through a single living interface.
 - Full-bleed motion is allowed to visually bleed under the safe-area gutters, but captions/headlines must remain readable and stable.
+
+
+## Phone that grows with messages (`phoneStory`)
+
+- Use it when the subject is one app changing in response to what somebody typed. Set `phoneApp` on the manifest and `phoneStory` on every body scene; the phone, composer and chat stay on one continuous stage across scenes.
+- `phoneStory.cues` anchor to narration beats (`beat`, `offset` in seconds), so typing, sending and screen changes follow the measured speech.
+- A manifest names known parts, screens, icon steps and levels. App markup lives in `shorts/scripts/aurora-phone-story.mjs`; arbitrary HTML is still rejected.
+- Bubbles are quotations. Copy them from the source, typos included, and never invent one.
+- `holdAfterSeconds` on a scene keeps the last picture on screen after the voice ends.
+- Headline, captions and composer stay between y=232 and y=1528 to clear the Reels UI.

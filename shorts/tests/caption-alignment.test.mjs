@@ -108,3 +108,11 @@ test('bad transcript coverage does not create a several-second blank caption lea
   assert.equal(aligned.method, 'estimated');
   assert.equal(aligned.timings[0].startSeconds, 0);
 });
+
+test('pauses time the beats only when there is one stretch of speech per beat', async () => {
+  const {pauseBeatTimings} = await import('../scripts/caption-alignment.mjs');
+  const beats = [{text: '하나'}, {text: '둘'}];
+  const silences = [{start: 0, end: .3}, {start: 1.2, end: 1.5}, {start: 2.9, end: 3}];
+  assert.deepEqual(pauseBeatTimings(beats, silences, 3), [{startSeconds: .3, endSeconds: 1.2}, {startSeconds: 1.5, endSeconds: 2.9}]);
+  assert.equal(pauseBeatTimings([...beats, {text: '셋'}], silences, 3), null);
+});

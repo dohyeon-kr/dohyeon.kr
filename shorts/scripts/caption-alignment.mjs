@@ -199,6 +199,20 @@ export function alignBeatTimings(beatsInput, wordsInput, durationSeconds = null)
   return timings ? {method: 'estimated', timings} : null;
 }
 
+// When the transcript drops or rewrites words, the pauses in the recording are still reliable:
+// use them only if they split the speech into exactly one stretch per beat.
+export function pauseBeatTimings(beatsInput, silences, durationSeconds) {
+  const beats = (beatsInput ?? []).filter((beat) => beat?.text?.trim());
+  if (!beats.length || !(durationSeconds > 0)) return null;
+  const spans = [];
+  let cursor = 0;
+  for (const silence of [...silences, {start: durationSeconds, end: durationSeconds}]) {
+    if (silence.start - cursor >= .2) spans.push({startSeconds: Number(cursor.toFixed(3)), endSeconds: Number(silence.start.toFixed(3))});
+    cursor = Math.max(cursor, silence.end);
+  }
+  return spans.length === beats.length ? spans : null;
+}
+
 export function captionsFromBeatTimings(beatsInput, timings, {phraseLevel = false} = {}) {
   const beats = (beatsInput ?? []).filter((beat) => beat?.text?.trim());
   if (!timings || timings.length !== beats.length) return null;
