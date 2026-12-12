@@ -218,7 +218,7 @@
       "headline": "이 한마디가\n앱이 될까요?",
       "subline": null,
       "narration": "정성을 챙기다가 편지를 못 쓰게 되면 아쉽잖아. 왜 만드는지랑 규칙 몇 줄을 더 적었어요. 한 시간 남짓 지나서 첫 아이폰 앱이 나왔어요.",
-      "holdAfterSeconds": 0.45,
+      "holdAfterSeconds": 0.1,
       "comparisonLeft": null,
       "comparisonRight": null,
       "imageQuery": null,
@@ -233,7 +233,8 @@
             "offset": 0,
             "text": "정성을 챙기다가 편지를 못쓰게 되면 아쉽잖아",
             "seconds": 1.5,
-            "lines": 2
+            "lines": 2,
+            "bubbleLines": 1
           },
           {
             "do": "send",
@@ -266,8 +267,7 @@
             "offset": 0.35,
             "text": "생각날 때마다 쓰는 편지가 키프레이즈.",
             "seconds": 1.0,
-            "lines": 1,
-            "bubbleLines": 1
+            "lines": 1
           },
           {
             "do": "send",
@@ -373,7 +373,7 @@
       "headline": "이 한마디가\n앱이 될까요?",
       "subline": null,
       "narration": "처음 말한 지 두 시간 만에 편지가 진짜로 오갔어요.",
-      "holdAfterSeconds": 0.7,
+      "holdAfterSeconds": 0.1,
       "comparisonLeft": null,
       "comparisonRight": null,
       "imageQuery": null,
@@ -494,7 +494,7 @@
       "headline": "이 한마디가\n앱이 될까요?",
       "subline": null,
       "narration": "그런데 써 보니까 마음이 바뀌더라고요. 열람권은 없앨까 싶다고 하니 화면에서 사라졌고요. 편지가 쌓이는 우체통을 부탁했더니 이렇게 차올라요.",
-      "holdAfterSeconds": 1.5,
+      "holdAfterSeconds": 1.3,
       "comparisonLeft": null,
       "comparisonRight": null,
       "imageQuery": null,
@@ -613,7 +613,8 @@
             "do": "screen",
             "beat": 5,
             "offset": -0.1,
-            "name": "home"
+            "name": "home",
+            "cut": true
           },
           {
             "do": "level",
@@ -720,7 +721,7 @@
       "headline": "이 한마디가\n앱이 될까요?",
       "subline": null,
       "narration": "저도 말이 늘 깔끔하진 않았어요. 우체통 더하기 깃털. 정정. 그리고 심플하게 해줘, 우체통. 그림까지 찾아 붙이고 나서야 이 아이콘이 됐어요.",
-      "holdAfterSeconds": 0.9,
+      "holdAfterSeconds": 0.4,
       "comparisonLeft": null,
       "comparisonRight": null,
       "imageQuery": null,
@@ -766,9 +767,7 @@
             "beat": 1,
             "offset": 0.35,
             "text": "정정, 우체통 모양 스큐어모피즘 느낌",
-            "seconds": 0.8,
-            "lines": 2,
-            "bubbleLines": 1
+            "seconds": 0.8
           },
           {
             "do": "send",
@@ -874,7 +873,7 @@
       "headline": "이틀이 안 돼\n앱스토어에 나왔어요",
       "subline": null,
       "narration": "그렇게 이틀이 안 돼서 앱스토어에 나왔어요.",
-      "holdAfterSeconds": 1.2,
+      "holdAfterSeconds": 0.9,
       "comparisonLeft": null,
       "comparisonRight": null,
       "imageQuery": null,
@@ -1007,5 +1006,6 @@
         ]
       }
     }
-  ]
+  ],
+  "ctaMinSeconds": 4.4
 }

@@ -129,7 +129,11 @@ jobs:
         if: always()
         with:
           name: shorts-narration-${{ github.run_id }}
-          path: shorts/.cache/audio/*
+          # Transcripts are keyed by the encoded file, so ship the encoded audio and timings too.
+          path: |
+            shorts/.cache/audio/*
+            shorts/.tmp/*.json
+            shorts/public/generated/**
           include-hidden-files: true
           if-no-files-found: error
           retention-days: 7

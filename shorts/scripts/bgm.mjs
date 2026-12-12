@@ -80,6 +80,11 @@ export function soundCues(scenes) {
       const order = scene.choreography?.indexOf('show-visual') ?? -1;
       cues.push({time: cursor + (order >= 0 ? 4 + order * 7 : 5) / 30 + .3, type: 'tick'});
     }
+    // Chat stories click once per sent message, on the same clock as the picture.
+    for (const cue of scene.phoneStory?.cues ?? []) {
+      const beat = scene.beatTimings?.[cue.beat];
+      if (cue.do === 'send' && beat) cues.push({time: cursor + beat.startSeconds + (cue.offset ?? 0), type: 'tick'});
+    }
     cursor += duration;
   }
   return cues;

@@ -117,7 +117,7 @@ export function renderPhoneStory({manifest, scenes, ambient}) {
           const chars = [...cue.text];
           const prefilled = Number(cue.prefilled ?? 0);
           const step = Number(cue.seconds ?? .6) / Math.max(1, chars.length - prefilled);
-          drafts.push(`<div id="${id}" class="ps-draft">${chars.map((ch, n) => `<span id="${id}-${n}" class="ps-ch">${escapeHtml(ch)}<i id="${id}-c${n}" class="ps-caret"></i></span>`).join('')}</div>`);
+          drafts.push(`<div id="${id}" class="ps-draft">${chars.map((ch, n) => `<span id="${id}-${n}" class="ps-ch" data-layout-allow-overlap>${escapeHtml(ch)}<i id="${id}-c${n}" class="ps-caret"></i></span>`).join('')}</div>`);
           const lines = Number(cue.lines ?? 1);
           if (lines > 1) { to('.ps-composer', {height: 112 + (lines - 1) * 56}, .25, at - .05); to('.ps-bubbles', {y: -(lines - 1) * 56}, .25, at - .05); }
           set(`#${id}`, {opacity: 1}, at);
@@ -159,12 +159,13 @@ export function renderPhoneStory({manifest, scenes, ambient}) {
         case 'remove': cue.parts.forEach((part, n) => {
           const target = `[data-part="${part}"]`; const when = at + n * Number(cue.stagger ?? .3);
           to(target, {rotation: -4, x: -5}, .06, when); to(target, {rotation: 4, x: 5}, .07, when + .06); to(target, {rotation: -3, x: -3}, .06, when + .13);
-          to(target, {scale: 0, rotation: 14, x: 0, y: 34}, .3, when + .2, '"back.in(1.8)"'); to(target, {opacity: 0}, .12, when + .4);
+          to(target, {scale: 0, rotation: 8, x: 0, y: -6}, .3, when + .2, '"back.in(1.8)"'); to(target, {opacity: 0}, .12, when + .4);
         }); break;
         case 'screen':
-          if (currentScreen && currentScreen !== cue.name) to(`#ps-screen-${currentScreen}`, {opacity: 0}, .12, at + .24);
+          if (currentScreen && currentScreen !== cue.name) to(`#ps-screen-${currentScreen}`, {opacity: 0}, cue.cut ? .01 : .12, cue.cut ? at : at + .24);
           set(`#ps-screen-${cue.name}`, {zIndex: scenes.length * 10 + tl.length}, at);
           if (cue.slide) { set(`#ps-screen-${cue.name}`, {x: 536, opacity: 1}, at); to(`#ps-screen-${cue.name}`, {x: 0}, .36, at); }
+          else if (cue.cut) set(`#ps-screen-${cue.name}`, {opacity: 1}, at);
           else to(`#ps-screen-${cue.name}`, {opacity: 1}, .22, at);
           currentScreen = cue.name; break;
         case 'blank': to(`#ps-screen-${currentScreen}`, {opacity: 0}, .35, at, '"power2.inOut"'); currentScreen = null; break;
@@ -211,6 +212,6 @@ export function renderPhoneStory({manifest, scenes, ambient}) {
   tl.unshift(`tl.fromTo(".ps .ax-orb--a", {scale:.92}, {scale:1.22, x:260, y:-60, duration:${t3(total)}, ease:"sine.inOut"}, 0);`);
 
   const screens = Object.entries(app.screens).map(([name, body]) => `<div id="ps-screen-${name}" class="ps-screen ps-${name}screen">${body}</div>`).join('');
-  const markup = `<section id="phone-story" class="clip ax-scene ps" data-start="0.000" data-duration="${t3(total)}" data-track-index="1">${ambient}<div class="ps-heads">${heads.join('')}</div><div class="ps-clocks">${clocks.join('')}</div><div class="ps-stage" data-layout-allow-overflow><div class="ps-phone" data-layout-allow-overflow><div class="ps-view" data-layout-allow-overflow><div class="ps-zoom" data-layout-allow-overflow>${screens}</div></div><div class="ps-glow"></div></div></div>${finale}<div class="ps-bubbles" data-layout-allow-overflow>${bubbles.join('')}</div><div class="ps-composer"><div class="ps-composer-focus"></div><span id="ps-idle" class="ps-idle"></span>${drafts.join('')}<span class="ps-send">${icon('<path d="M12 19V5M5 12l7-7 7 7"/>', 42, '#03121b')}</span></div><div class="ax-caption-zone">${captions.join('')}</div></section>`;
+  const markup = `<section id="phone-story" class="clip ax-scene ps" data-start="0.000" data-duration="${t3(total)}" data-track-index="1">${ambient}<div class="ps-heads">${heads.join('')}</div><div class="ps-clocks">${clocks.join('')}</div><div class="ps-stage" data-layout-allow-overflow><div class="ps-phone" data-layout-allow-overflow><div class="ps-view" data-layout-allow-overflow><div class="ps-zoom" data-layout-allow-overflow>${screens}</div></div><div class="ps-glow"></div></div></div>${finale}<div class="ps-bubbles" data-layout-allow-overflow data-layout-allow-overlap>${bubbles.join('')}</div><div class="ps-composer" data-layout-allow-overlap><div class="ps-composer-focus"></div><span id="ps-idle" class="ps-idle"></span>${drafts.join('')}<span class="ps-send">${icon('<path d="M12 19V5M5 12l7-7 7 7"/>', 42, '#03121b')}</span></div><div class="ax-caption-zone">${captions.join('')}</div></section>`;
   return {markup, timeline: tl};
 }

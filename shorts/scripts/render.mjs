@@ -7,7 +7,7 @@ import {withBlogCta} from './blog-cta.mjs';
 import {loadVideoCatalog, validateVideoSelection, acquireVideo, prepareVideo} from './video-assets.mjs';
 import {videoFrameCount} from '../src/video/schema.ts';
 import {normalizeWordTiming} from '../src/presenter/word-timing.ts';
-import {alignBeatTimings, captionsFromBeatTimings} from './caption-alignment.mjs';
+import {alignBeatTimings, captionsFromBeatTimings, pauseBeatTimings} from './caption-alignment.mjs';
 import fs from 'node:fs/promises';
 import {createReadStream} from 'node:fs';
 import path from 'node:path';
@@ -92,6 +92,15 @@ const audioDuration = async (file) => {
     return null;
   }
 };
+
+const detectSilences = (file) => new Promise((resolve, reject) => {
+  const child = spawn('ffmpeg', ['-hide_banner', '-nostats', '-i', file, '-af', 'silencedetect=noise=-34dB:d=0.1', '-f', 'null', '-'], {stdio: ['ignore', 'ignore', 'pipe']});
+  let log = '';
+  child.stderr.on('data', (chunk) => { log += chunk; });
+  child.on('error', reject);
+  child.on('exit', () => resolve([...log.matchAll(/silence_start: ([\d.]+)[\s\S]*?silence_end: ([\d.]+)/g)]
+    .map(([, start, end]) => ({start: Number(start), end: Number(end)}))));
+});
 
 const applySpeechRate = async (rawFile, outputFile, rate) => {
   if (rate === 1) {
@@ -478,7 +487,9 @@ const main = async () => {
       if (beatAlignment) {
         beatTimings = beatAlignment.timings;
         if (beatAlignment.method !== 'exact') {
-          console.warn(`Scene ${index + 1}: exact beat/word text match failed; using measured proportional word boundaries`);
+          const pauses = pauseBeatTimings(scene.beats, await detectSilences(audioFile), measuredDuration);
+          if (pauses) beatTimings = pauses;
+          console.warn(`Scene ${index + 1}: exact beat/word text match failed; using ${pauses ? 'pauses in the recording' : 'measured proportional word boundaries'}`);
         }
       }
 
@@ -489,7 +500,7 @@ const main = async () => {
 
     const speechDuration = storyboardOnly || silentPreview ? 3.6 : audioDurationSeconds;
     const presenterEnd = Math.max(0, ...['actions','expressions','mouths'].flatMap(key => (scene.presenter?.[key] ?? []).map(c=>c.end)));
-    const previewDuration = scene.commonPage === 'blog-cta-v1' ? Math.max(6, (speechDuration ?? 3.6) + 1.2) : (storyboardOnly || silentPreview) && scene.presenter != null ? Math.max(speechDuration ?? 3.6,presenterEnd) : speechDuration == null ? null : speechDuration + Number(scene.holdAfterSeconds ?? 0);
+    const previewDuration = scene.commonPage === 'blog-cta-v1' ? Math.max(Number(manifest.ctaMinSeconds ?? 6), (speechDuration ?? 3.6) + 1.2) : (storyboardOnly || silentPreview) && scene.presenter != null ? Math.max(speechDuration ?? 3.6,presenterEnd) : speechDuration == null ? null : speechDuration + Number(scene.holdAfterSeconds ?? 0);
     validateScenePresenter(scene, Math.max(2.2,(previewDuration ?? 3.6)+SCENE_TAIL_SECONDS));
     let videoPath = null;
     if (videos[index]) {
