@@ -37,6 +37,8 @@ Dark explanation-first HyperFrames theme.
 - Use it when the subject is one app changing in response to what somebody typed. Set `phoneApp` on the manifest and `phoneStory` on every body scene; the phone, composer and chat stay on one continuous stage across scenes.
 - `phoneStory.cues` anchor to narration beats (`beat`, `offset` in seconds), so typing, sending and screen changes follow the measured speech.
 - A manifest names known parts, screens, icon steps and levels. App markup lives in `shorts/scripts/aurora-phone-story.mjs`; arbitrary HTML is still rejected.
+- `draw` writes an app's known strokes in order, `layer` moves one known overlay, `headline` swaps the heading mid-scene (`size: big` for one short result), and `composer` hides the chat box so the phone can use that space. App-only styles go in a CSS file named by the app's `css`.
+- Recorded narration: give every scene `narrationAudio.file` (mp3 or wav under `shorts/public`) and the shared last page `narrationAudio.cta.file` on the manifest. Recordings play at 1x unless `narrationAudio.rate` says otherwise; reels without files keep the OpenAI voice at 1.25x.
 - Bubbles are quotations. Copy them from the source, typos included, and never invent one.
 - `holdAfterSeconds` on a scene keeps the last picture on screen after the voice ends.
 - Headline, captions and composer stay between y=232 and y=1528 to clear the Reels UI.

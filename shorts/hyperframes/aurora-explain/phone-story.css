@@ -1,11 +1,12 @@
 /* Continuous "one phone grows with every message" stage. App screens are drawn at 390x844 and scaled. */
-@font-face{font-family:'Nanum Myeongjo App';src:url('./media/nanum-myeongjo-subset.woff2')}
 .ps{padding:0}
 .ps .ax-orb--a{left:-240px;top:420px;opacity:.26}
 .ps-heads{position:absolute;left:84px;right:84px;top:232px;height:176px;z-index:9}
 .ps-head{position:absolute;left:0;top:0;margin:0;font-size:80px;line-height:1.1;letter-spacing:-.045em;font-weight:800;white-space:pre-line;opacity:0}
 /* Three lines must still clear the phone, which starts at 502px. */
 .ps-head--tall{font-size:72px}
+/* One short result, such as a score. */
+.ps-head--big{font-size:168px;line-height:176px;letter-spacing:-.06em;color:var(--ax-cyan)}
 .ps-clocks{position:absolute;left:84px;right:84px;top:424px;height:44px;z-index:9}
 .ps-clock{position:absolute;left:0;top:0;display:flex;gap:16px;align-items:center;font-size:33px;line-height:44px;font-weight:700;color:var(--ax-cyan);white-space:nowrap;opacity:0;font-variant-numeric:tabular-nums}
 .ps-clock em{font-style:normal;color:#c3c8db;font-weight:600}
@@ -18,7 +19,6 @@
 .ps-screen>img{position:absolute;left:0;top:0;width:536px;height:1165px;object-fit:cover}
 .ps-app{position:absolute;left:0;top:0;width:390px;height:847px;transform:scale(1.3744);transform-origin:0 0;background:#fffefb;color:#263657;letter-spacing:-.3px}
 .ps-app [data-part]{opacity:0}
-.ps-app .my{font-family:'Nanum Myeongjo App',serif;font-weight:400}
 .ps-island{position:absolute;left:196px;top:17px;width:144px;height:41px;border-radius:30px;background:#000;z-index:15}
 .pa-head{position:absolute;left:0;right:0;top:46px;height:60px;border-bottom:1px solid #d9dfe9}
 .pa-word{position:absolute;left:22px;top:13px;font-size:25px;line-height:34px;letter-spacing:-1.5px}

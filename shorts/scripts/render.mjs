@@ -4,6 +4,7 @@ import {cachedSpeech, cachedTranscription} from './audio-cache.mjs';
 import {renderPrompt} from './shorts-prompts.mjs';
 import {alignPresenter} from './align-presenter.mjs';
 import {withBlogCta} from './blog-cta.mjs';
+import {assertNarrationFiles, encodeNarration, environmentRate, sceneNarration, validateNarrationAudio} from './narration-audio.mjs';
 import {loadVideoCatalog, validateVideoSelection, acquireVideo, prepareVideo} from './video-assets.mjs';
 import {videoFrameCount} from '../src/video/schema.ts';
 import {normalizeWordTiming} from '../src/presenter/word-timing.ts';
@@ -34,7 +35,6 @@ const MIN_CAPTION_CHARS = 4;
 const TARGET_CAPTION_CHARS = 12;
 const MAX_CAPTION_CHARS = 16;
 const HARD_MAX_CAPTION_CHARS = 22;
-const TTS_RATE = Number(process.env.SHORTS_TTS_RATE || '1.25');
 const STORYBOARD_FLAG = '--storyboard';
 const DEFAULT_PRESENTER_OVERLAY = Object.freeze({
   position: 'bottom-right',
@@ -101,23 +101,6 @@ const detectSilences = (file) => new Promise((resolve, reject) => {
   child.on('exit', () => resolve([...log.matchAll(/silence_start: ([\d.]+)[\s\S]*?silence_end: ([\d.]+)/g)]
     .map(([, start, end]) => ({start: Number(start), end: Number(end)}))));
 });
-
-const applySpeechRate = async (rawFile, outputFile, rate) => {
-  if (rate === 1) {
-    await fs.rename(rawFile, outputFile);
-    return;
-  }
-  await run('ffmpeg', [
-    '-y',
-    '-i', rawFile,
-    '-filter:a', `atempo=${rate}`,
-    '-vn',
-    '-codec:a', 'libmp3lame',
-    '-q:a', '2',
-    outputFile,
-  ]);
-  await fs.rm(rawFile, {force: true});
-};
 
 const copyFonts = async () => {
   const fontDir = path.join(publicRoot, 'fonts');
@@ -384,9 +367,7 @@ const main = async () => {
   const manifestArg = process.argv.slice(2).find((arg) => !arg.startsWith('--'));
   if (!manifestArg) throw new Error('Usage: node render.mjs <shorts/content/.../candidate-XX.json> [--storyboard | --silent | --prepare-audio]');
   if (!storyboardOnly && !silentPreview && !process.env.OPENAI_API_KEY) throw new Error('OPENAI_API_KEY is required.');
-  if (!Number.isFinite(TTS_RATE) || TTS_RATE < 0.5 || TTS_RATE > 2) {
-    throw new Error(`SHORTS_TTS_RATE must be between 0.5 and 2. Received: ${TTS_RATE}`);
-  }
+  const ttsRate = environmentRate();
 
   const manifestPath = path.resolve(repoRoot, manifestArg);
   const contentRoot = path.join(shortsRoot, 'content') + path.sep;
@@ -395,6 +376,8 @@ const main = async () => {
   }
 
   const manifest = withBlogCta(JSON.parse(await fs.readFile(manifestPath, 'utf8')));
+  validateNarrationAudio(manifest);
+  if (!storyboardOnly && !silentPreview) await assertNarrationFiles(manifest, publicRoot);
   const template = resolveTemplate(manifest);
   const hasScenePresenter = manifest.scenes.some((scene) => scene.presenter != null || scene.layout === 'presenter-bust');
   if (template.id === 'aurora-explain') {
@@ -447,17 +430,23 @@ const main = async () => {
     let captionWords = null;
     let beatTimings = null;
     if (client && scene.narration?.trim()) {
-      const rawAudioFile = path.join(assetDir, `${prefix}-raw.mp3`);
       const audioFile = path.join(assetDir, `${prefix}.mp3`);
-      const speech = await cachedSpeech({client, request: {
-        model: process.env.SHORTS_TTS_MODEL || 'gpt-4o-mini-tts',
-        voice: process.env.SHORTS_TTS_VOICE || 'alloy',
-        input: scene.narration,
-        instructions: renderPrompt('tts'),
-        response_format: 'mp3',
-      }});
-      await fs.writeFile(rawAudioFile, speech);
-      await applySpeechRate(rawAudioFile, audioFile, TTS_RATE);
+      const voice = sceneNarration(manifest, scene, {defaultRate: ttsRate});
+      if (voice.file) {
+        await encodeNarration({source: path.join(publicRoot, voice.file), output: audioFile, rate: voice.rate, run});
+      } else {
+        const rawAudioFile = path.join(assetDir, `${prefix}-raw.mp3`);
+        const speech = await cachedSpeech({client, request: {
+          model: process.env.SHORTS_TTS_MODEL || 'gpt-4o-mini-tts',
+          voice: process.env.SHORTS_TTS_VOICE || 'alloy',
+          input: scene.narration,
+          instructions: renderPrompt('tts'),
+          response_format: 'mp3',
+        }});
+        await fs.writeFile(rawAudioFile, speech);
+        await encodeNarration({source: rawAudioFile, output: audioFile, rate: voice.rate, run});
+        await fs.rm(rawAudioFile, {force: true});
+      }
       audioPath = relativeStaticPath(audioFile);
       const measuredDuration = await audioDuration(audioFile);
       if (measuredDuration == null) throw new Error(`Scene ${index + 1}: cannot measure final TTS duration for caption/presenter alignment`);
@@ -645,7 +634,7 @@ const main = async () => {
     'utf8',
   );
 
-  console.log(`Rendered ${path.relative(repoRoot, outputFile)} with ${TTS_RATE}x narration, beat-aligned burned-in captions, and SRT.`);
+  console.log(`Rendered ${path.relative(repoRoot, outputFile)} with ${[...new Set(manifest.scenes.map(scene => sceneNarration(manifest, scene, {defaultRate: ttsRate}).rate))].join('/')}x narration, beat-aligned burned-in captions, and SRT.`);
 };
 
 await main();
