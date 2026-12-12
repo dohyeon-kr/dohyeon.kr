@@ -36,6 +36,12 @@
       "xl": {
         "width": 2000
       }
+    },
+    "custom": {
+      "metrics_write_key": {
+        "type": "text",
+        "description": "서비스 지표(dohyeon-kr/metrics) 블로그 쓰기 키. 비워 두면 방문 이벤트를 보내지 않습니다."
+      }
     }
   }
 }
