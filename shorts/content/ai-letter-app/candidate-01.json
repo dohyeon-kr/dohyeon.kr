@@ -32,6 +32,7 @@
     "decorativeLabels": "forbidden"
   },
   "phoneApp": "ne-saenggak",
+  "blogUrl": "dohyeon.kr",
   "presenterOverlay": null,
   "scenes": [
     {
@@ -950,7 +951,7 @@
       "choreography": [],
       "beats": [
         {
-          "text": "당신이라면",
+          "text": "AI와 앱 만들기,",
           "emphasis": "mid",
           "pauseAfterMs": 120,
           "delivery": "normal",
@@ -959,25 +960,25 @@
           "visualCue": null
         },
         {
-          "text": "첫 메시지로 뭐라고 보낼까요?",
+          "text": "먼 길도 한마디부터 시작입니다",
           "emphasis": "high",
           "pauseAfterMs": 120,
           "delivery": "normal",
           "visualPriority": "high",
-          "keyword": "첫 메시지",
+          "keyword": "한마디",
           "visualCue": null
         }
       ],
-      "headline": "당신이라면\n뭐라고 보낼까요?",
+      "headline": "AI와 앱 만들기,\n먼 길도 한마디부터\n시작입니다",
       "subline": null,
-      "narration": "당신이라면 첫 메시지로 뭐라고 보낼까요?",
-      "holdAfterSeconds": 2.6,
+      "narration": "AI와 앱 만들기, 먼 길도 한마디부터 시작입니다",
+      "holdAfterSeconds": 1.5,
       "comparisonLeft": null,
       "comparisonRight": null,
       "imageQuery": null,
       "image": null,
       "phoneStory": {
-        "headline": "당신이라면\n뭐라고 보낼까요?",
+        "headline": "AI와 앱 만들기,\n먼 길도 한마디부터\n시작입니다",
         "cues": [
           {
             "do": "finale-out",

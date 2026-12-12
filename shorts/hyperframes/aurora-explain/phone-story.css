@@ -4,6 +4,8 @@
 .ps .ax-orb--a{left:-240px;top:420px;opacity:.26}
 .ps-heads{position:absolute;left:84px;right:84px;top:232px;height:176px;z-index:9}
 .ps-head{position:absolute;left:0;top:0;margin:0;font-size:80px;line-height:1.1;letter-spacing:-.045em;font-weight:800;white-space:pre-line;opacity:0}
+/* Three lines must still clear the phone, which starts at 502px. */
+.ps-head--tall{font-size:72px}
 .ps-clocks{position:absolute;left:84px;right:84px;top:424px;height:44px;z-index:9}
 .ps-clock{position:absolute;left:0;top:0;display:flex;gap:16px;align-items:center;font-size:33px;line-height:44px;font-weight:700;color:var(--ax-cyan);white-space:nowrap;opacity:0;font-variant-numeric:tabular-nums}
 .ps-clock em{font-style:normal;color:#c3c8db;font-weight:600}

@@ -102,7 +102,7 @@ export function renderPhoneStory({manifest, scenes, ambient}) {
   for (const {scene, index, start, duration} of scenes) {
     const timings = scene.beatTimings ?? estimatedBeatTimings(scene.beats, speechEstimate(scene));
     const story = scene.phoneStory;
-    if (story.headline) swap(heads, 'ps-head', id => `<h1 id="${id}" class="ps-head">${escapeHtml(story.headline)}</h1>`, start);
+    if (story.headline) swap(heads, 'ps-head', id => `<h1 id="${id}" class="ps-head${story.headline.split('\n').length > 2 ? ' ps-head--tall' : ''}">${escapeHtml(story.headline)}</h1>`, start);
     if (story.clock) showClock(story.clock, story.clockNote, start);
     else if (story.clock === '' && clocks.length) to(`#ps-clock-${clocks.length - 1}`, {opacity: 0}, .2, start);
 

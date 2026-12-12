@@ -1,7 +1,8 @@
 export const BLOG_CTA_ID = 'blog-cta-v1';
-export const BLOG_URL = 'dohyeon.kr';
+export const BLOG_URL = 'blog.dohyeon.kr';
 
-export function createBlogCta() {
+// `blogUrl` in a manifest changes the address shown in that reel only.
+export function createBlogCta(blogUrl = null) {
   const texts = ['더 자세한 이야기는', '블로그에서 보실 수 있습니다.'];
   return {
     commonPage: BLOG_CTA_ID,
@@ -9,6 +10,7 @@ export function createBlogCta() {
     transitionOptions: {durationMs: 600, intensity: 0.5},
     headline: '더 자세한 이야기는\n블로그에서 보실 수 있습니다.',
     subline: '블로그에서 읽기',
+    ...(blogUrl ? {ctaUrl: blogUrl} : {}),
     narration: texts.join(' '),
     beats: texts.map(text => ({text, emphasis: 'mid', delivery: 'normal', pauseAfterMs: 160,
       visualPriority: 'high', keyword: null, visualCue: null})),
@@ -20,5 +22,5 @@ export function createBlogCta() {
 
 // Preserve the editorial conclusion; replace only our explicitly marked common page.
 export function withBlogCta(manifest) {
-  return {...manifest, scenes: [...manifest.scenes.filter(scene => scene.commonPage !== BLOG_CTA_ID), createBlogCta()]};
+  return {...manifest, scenes: [...manifest.scenes.filter(scene => scene.commonPage !== BLOG_CTA_ID), createBlogCta(manifest.blogUrl)]};
 }
