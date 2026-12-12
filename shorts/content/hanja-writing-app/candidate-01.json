@@ -1,0 +1,999 @@
+{
+  "schemaVersion": 3,
+  "id": "candidate-01",
+  "status": "candidate",
+  "source": {
+    "url": "https://dohyeon.kr/airo-aeb-gaebalhagi-hanjasseugi-aebe-jeojeul-dabi-nawassda/",
+    "title": "AI로 앱 개발하기 : 한자쓰기 앱에 ‘젖을 답’이 나왔다"
+  },
+  "candidate": {
+    "angle": "evidence",
+    "hook": "그대로 따라 썼는데, 28퍼센트가 나왔어요. AI랑 만든 한자 앱에서요.",
+    "title": "그대로 따라 썼는데\n28%?",
+    "rationale": "잘 따라 쓴 글씨가 28%를 받은 실제 화면에서 시작해, 틀린 결과를 알아보고 한마디 더 보내 고친 과정을 보여 준다. 말풍선은 실제로 보낸 문장만 쓴다.",
+    "viralScore": 88,
+    "suggestedCaption": "본보기를 그대로 따라 썼는데 28%가 나왔어요. 제가 AI랑 만든 한자 앱에서요 ㅋㅋ\n\n보니까 따라 쓸 때는 붓글씨를 보여 주고, 채점은 컴퓨터 글꼴로 하고 있더라고요. 글꼴을 살려 달라고 한 건 저였고요. “아니 예시랑 똑같아야지 ㅋㅋ” 하고 보냈더니 10분쯤 뒤에 고쳐졌어요.\n\n제가 못 본 것도 있었어요. 대답 답(答)이 ‘젖을 답’으로 먼저 나오고 있었는데, 이건 AI가 찾았어요. 8급부터 4급까지 1,000자를 사전과 맞춰 보고 227자를 고쳤습니다.\n\n저는 개발자고, 한자쓰기를 붙일 학습 사이트도 이미 있었어요. 처음부터 시작한다면 준비하는 시간이 더 걸릴 거예요.\n\n‘한자쓰기’는 토스에서 써 볼 수 있어요. 토스에서 ‘한자쓰기’를 찾아보세요. 뜻을 고친 버전은 아직 심사 중이라, 지금은 ‘젖을 답’이 보일 수 있어요.\n\n만드는 동안 주고받은 말은 dohyeon.kr에 적어 뒀어요.\n\n(글씨는 제가 썼던 화면에서 따 왔고, 두 글자가 겹치는 장면은 그 화면을 보고 다시 그렸어요. 첫 화면과 94% 화면은 그때 코드를 다시 실행해서 찍었고, 마지막 획은 영상용으로 그었어요.)",
+    "hashtags": [
+      "#AI로앱만들기",
+      "#바이브코딩",
+      "#한자쓰기",
+      "#한자공부",
+      "#앱인토스"
+    ]
+  },
+  "style": {
+    "theme": "aurora-explain",
+    "template": "aurora-explain",
+    "colorScheme": "dark",
+    "subtitles": "burned-in",
+    "safeArea": "shorts-reels",
+    "artDirection": "aurora-explain",
+    "motionLanguage": "finite-semantic",
+    "decorativeLabels": "forbidden"
+  },
+  "phoneApp": "hanja-writing",
+  "blogUrl": "dohyeon.kr",
+  "presenterOverlay": null,
+  "scenes": [
+    {
+      "presenter": null,
+      "backgroundVideo": null,
+      "visualStory": {
+        "initial": "흐린 土를 따라 쓰는 손글씨가 이미 그어지고 있다",
+        "trigger": "마지막 획이 끝난다",
+        "change": "채점 화면으로 바뀌고 28%가 크게 나온다",
+        "invariant": "같은 휴대폰 한 대와 같은 손글씨가 이어진다.",
+        "result": "왜 28%인지 궁금해진다"
+      },
+      "kind": "hero",
+      "layout": "diagram-centered",
+      "visual": {
+        "type": "none",
+        "motif": null,
+        "query": null,
+        "value": null,
+        "xLabel": null,
+        "yLabel": null
+      },
+      "transition": "none",
+      "transitionOptions": null,
+      "effects": [],
+      "camera": {
+        "motion": "static",
+        "target": "center",
+        "intensity": "subtle",
+        "startProgress": 0,
+        "endProgress": 1
+      },
+      "choreography": [],
+      "beats": [
+        {
+          "text": "그대로 따라 썼는데,",
+          "emphasis": "mid",
+          "pauseAfterMs": 120,
+          "delivery": "normal",
+          "visualPriority": "high",
+          "keyword": "따라",
+          "visualCue": null
+        },
+        {
+          "text": "28퍼센트가 나왔어요.",
+          "emphasis": "high",
+          "pauseAfterMs": 120,
+          "delivery": "normal",
+          "visualPriority": "high",
+          "keyword": "28퍼센트",
+          "visualCue": null
+        },
+        {
+          "text": "AI랑 만든 한자 앱에서요.",
+          "emphasis": "mid",
+          "pauseAfterMs": 120,
+          "delivery": "normal",
+          "visualPriority": "high",
+          "keyword": "한자 앱",
+          "visualCue": null
+        }
+      ],
+      "headline": "그대로\n따라 썼는데",
+      "subline": null,
+      "narration": "그대로 따라 썼는데, 28퍼센트가 나왔어요. AI랑 만든 한자 앱에서요.",
+      "holdAfterSeconds": 0,
+      "comparisonLeft": null,
+      "comparisonRight": null,
+      "imageQuery": null,
+      "image": null,
+      "phoneStory": {
+        "headline": "그대로\n따라 썼는데",
+        "clock": "12월 8일 오후 6:40",
+        "clockNote": "흙 토 쓰기",
+        "cues": [
+          {
+            "do": "composer",
+            "beat": 0,
+            "show": false,
+            "atStart": true
+          },
+          {
+            "do": "phone",
+            "beat": 0,
+            "atStart": true,
+            "seconds": 0,
+            "x": -98,
+            "y": 0,
+            "scale": 1.35
+          },
+          {
+            "do": "camera",
+            "beat": 0,
+            "atStart": true,
+            "seconds": 0,
+            "x": 0,
+            "y": -285,
+            "scale": 1
+          },
+          {
+            "do": "screen",
+            "beat": 0,
+            "atStart": true,
+            "name": "trace",
+            "cut": true
+          },
+          {
+            "do": "draw",
+            "beat": 0,
+            "atStart": true,
+            "name": "earth",
+            "seconds": 1.35,
+            "drawn": 0.45
+          },
+          {
+            "do": "screen",
+            "beat": 1,
+            "name": "score-28",
+            "cut": true
+          },
+          {
+            "do": "headline",
+            "beat": 1,
+            "text": "28%?",
+            "size": "big"
+          },
+          {
+            "do": "glow",
+            "beat": 1
+          }
+        ]
+      },
+      "narrationAudio": {
+        "file": "articles/hanja-writing-app/voice/scene-01.mp3"
+      }
+    },
+    {
+      "presenter": null,
+      "backgroundVideo": null,
+      "visualStory": {
+        "initial": "빈 휴대폰과 채팅 입력칸",
+        "trigger": "첫 메시지를 보낸다",
+        "change": "그날 만든 첫 화면이 올라오고 필기판까지 내려간다",
+        "invariant": "같은 휴대폰 한 대와 같은 손글씨가 이어진다.",
+        "result": "채팅 한 줄이 쓸 수 있는 화면이 된다"
+      },
+      "kind": "statement",
+      "layout": "diagram-centered",
+      "visual": {
+        "type": "none",
+        "motif": null,
+        "query": null,
+        "value": null,
+        "xLabel": null,
+        "yLabel": null
+      },
+      "transition": "none",
+      "transitionOptions": null,
+      "effects": [],
+      "camera": {
+        "motion": "static",
+        "target": "center",
+        "intensity": "subtle",
+        "startProgress": 0,
+        "endProgress": 1
+      },
+      "choreography": [],
+      "beats": [
+        {
+          "text": "시작은 채팅 한 줄이었어요.",
+          "emphasis": "mid",
+          "pauseAfterMs": 120,
+          "delivery": "normal",
+          "visualPriority": "high",
+          "keyword": "채팅 한 줄",
+          "visualCue": null
+        },
+        {
+          "text": "한자쓰기 연습도구도",
+          "emphasis": "high",
+          "pauseAfterMs": 120,
+          "delivery": "normal",
+          "visualPriority": "high",
+          "keyword": "한자쓰기",
+          "visualCue": null
+        },
+        {
+          "text": "만들어서 넣어줘.",
+          "emphasis": "mid",
+          "pauseAfterMs": 120,
+          "delivery": "normal",
+          "visualPriority": "high",
+          "keyword": null,
+          "visualCue": null
+        },
+        {
+          "text": "38분 뒤에 첫 화면이 나왔어요.",
+          "emphasis": "high",
+          "pauseAfterMs": 120,
+          "delivery": "normal",
+          "visualPriority": "high",
+          "keyword": "38분",
+          "visualCue": null
+        }
+      ],
+      "headline": "시작은\n채팅 한 줄",
+      "subline": null,
+      "narration": "시작은 채팅 한 줄이었어요. 한자쓰기 연습도구도 만들어서 넣어줘. 38분 뒤에 첫 화면이 나왔어요.",
+      "holdAfterSeconds": 0.35,
+      "comparisonLeft": null,
+      "comparisonRight": null,
+      "imageQuery": null,
+      "image": null,
+      "phoneStory": {
+        "headline": "시작은\n채팅 한 줄",
+        "clock": "12월 1일 오후 6:50",
+        "clockNote": "첫 메시지",
+        "cues": [
+          {
+            "do": "blank",
+            "beat": 0,
+            "atStart": true
+          },
+          {
+            "do": "composer",
+            "beat": 0,
+            "atStart": true,
+            "show": true
+          },
+          {
+            "do": "phone",
+            "beat": 0,
+            "atStart": true,
+            "seconds": 0.5,
+            "x": 0,
+            "y": 0,
+            "scale": 1
+          },
+          {
+            "do": "type",
+            "beat": 0,
+            "offset": 0.35,
+            "text": "중안, JUDOPIA에 한자쓰기 연습도구도 만들어서 넣어줘.",
+            "prefilled": 3,
+            "seconds": 2.3,
+            "lines": 2
+          },
+          {
+            "do": "send",
+            "beat": 2,
+            "offset": 0.3
+          },
+          {
+            "do": "camera",
+            "beat": 2,
+            "offset": 0.4,
+            "x": 0,
+            "y": 0,
+            "scale": 1,
+            "seconds": 0
+          },
+          {
+            "do": "clear-bubbles",
+            "beat": 3
+          },
+          {
+            "do": "screen",
+            "beat": 3,
+            "offset": 0.1,
+            "name": "first",
+            "slide": true
+          },
+          {
+            "do": "clock",
+            "beat": 3,
+            "offset": 0.1,
+            "time": "38분 뒤",
+            "note": "그날 만든 첫 화면"
+          },
+          {
+            "do": "camera",
+            "beat": 3,
+            "offset": 0.65,
+            "x": 0,
+            "y": -900,
+            "scale": 1,
+            "seconds": 1.1
+          }
+        ]
+      },
+      "narrationAudio": {
+        "file": "articles/hanja-writing-app/voice/scene-02.mp3"
+      }
+    },
+    {
+      "presenter": null,
+      "backgroundVideo": null,
+      "visualStory": {
+        "initial": "28%가 나온 채점 화면",
+        "trigger": "본보기로 쓴 붓글씨 土를 손글씨 밑에 깐다",
+        "change": "컴퓨터 글꼴 土가 밀려 들어와 어긋난 채 겹친다",
+        "invariant": "같은 휴대폰 한 대와 같은 손글씨가 이어진다.",
+        "result": "채점 기준이 본보기와 달랐다는 것이 보인다"
+      },
+      "kind": "statement",
+      "layout": "diagram-centered",
+      "visual": {
+        "type": "none",
+        "motif": null,
+        "query": null,
+        "value": null,
+        "xLabel": null,
+        "yLabel": null
+      },
+      "transition": "none",
+      "transitionOptions": null,
+      "effects": [],
+      "camera": {
+        "motion": "static",
+        "target": "center",
+        "intensity": "subtle",
+        "startProgress": 0,
+        "endProgress": 1
+      },
+      "choreography": [],
+      "beats": [
+        {
+          "text": "그런데 왜 28퍼센트였을까요?",
+          "emphasis": "mid",
+          "pauseAfterMs": 120,
+          "delivery": "normal",
+          "visualPriority": "high",
+          "keyword": "28퍼센트",
+          "visualCue": null
+        },
+        {
+          "text": "따라 쓸 때는 붓글씨,",
+          "emphasis": "high",
+          "pauseAfterMs": 120,
+          "delivery": "normal",
+          "visualPriority": "high",
+          "keyword": "붓글씨",
+          "visualCue": null
+        },
+        {
+          "text": "채점할 때는 컴퓨터 글꼴이었어요.",
+          "emphasis": "high",
+          "pauseAfterMs": 120,
+          "delivery": "normal",
+          "visualPriority": "high",
+          "keyword": "컴퓨터 글꼴",
+          "visualCue": null
+        },
+        {
+          "text": "글꼴로 해 달라고 한 건 저였고요.",
+          "emphasis": "mid",
+          "pauseAfterMs": 120,
+          "delivery": "normal",
+          "visualPriority": "high",
+          "keyword": "저",
+          "visualCue": null
+        }
+      ],
+      "headline": "왜 28%였을까",
+      "subline": null,
+      "narration": "그런데 왜 28퍼센트였을까요? 따라 쓸 때는 붓글씨, 채점할 때는 컴퓨터 글꼴이었어요. 글꼴로 해 달라고 한 건 저였고요.",
+      "holdAfterSeconds": 0,
+      "comparisonLeft": null,
+      "comparisonRight": null,
+      "imageQuery": null,
+      "image": null,
+      "phoneStory": {
+        "headline": "왜 28%였을까",
+        "clock": "12월 8일 오후 6:40",
+        "clockNote": "본보기와 채점 비교",
+        "cues": [
+          {
+            "do": "composer",
+            "beat": 0,
+            "atStart": true,
+            "show": false
+          },
+          {
+            "do": "camera",
+            "beat": 0,
+            "atStart": true,
+            "seconds": 0,
+            "x": 0,
+            "y": -285,
+            "scale": 1
+          },
+          {
+            "do": "screen",
+            "beat": 0,
+            "atStart": true,
+            "name": "score-28"
+          },
+          {
+            "do": "phone",
+            "beat": 0,
+            "atStart": true,
+            "seconds": 0.5,
+            "x": -98,
+            "y": 0,
+            "scale": 1.35
+          },
+          {
+            "do": "layer",
+            "beat": 0,
+            "part": "font",
+            "opacity": 1,
+            "x": 0,
+            "seconds": 0
+          },
+          {
+            "do": "layer",
+            "beat": 0,
+            "part": "board-ink",
+            "opacity": 1,
+            "seconds": 0
+          },
+          {
+            "do": "screen",
+            "beat": 1,
+            "offset": -0.25,
+            "name": "overlap",
+            "cut": true
+          },
+          {
+            "do": "layer",
+            "beat": 1,
+            "offset": -0.2,
+            "part": "font",
+            "x": 760,
+            "seconds": 0.45
+          },
+          {
+            "do": "layer",
+            "beat": 1,
+            "offset": 0.05,
+            "part": "guide",
+            "opacity": 1,
+            "seconds": 0.3
+          },
+          {
+            "do": "layer",
+            "beat": 2,
+            "offset": 0.1,
+            "part": "font",
+            "x": 0,
+            "seconds": 0.6
+          },
+          {
+            "do": "composer",
+            "beat": 3,
+            "show": true
+          },
+          {
+            "do": "phone",
+            "beat": 3,
+            "seconds": 0.5,
+            "x": 0,
+            "y": 0,
+            "scale": 1
+          },
+          {
+            "do": "type",
+            "beat": 3,
+            "text": "원본은 한자 글꼴 살려주고.",
+            "prefilled": 2,
+            "seconds": 0.8
+          },
+          {
+            "do": "send",
+            "beat": 3,
+            "offset": 0.95
+          }
+        ]
+      },
+      "narrationAudio": {
+        "file": "articles/hanja-writing-app/voice/scene-03.mp3"
+      }
+    },
+    {
+      "presenter": null,
+      "backgroundVideo": null,
+      "visualStory": {
+        "initial": "두 모양이 어긋난 채 겹친 필기판",
+        "trigger": "한마디를 더 보낸다",
+        "change": "컴퓨터 글꼴이 빠지고 붓글씨 본보기만 남는다",
+        "invariant": "같은 휴대폰 한 대와 같은 손글씨가 이어진다.",
+        "result": "같은 손글씨가 94%를 받는다"
+      },
+      "kind": "statement",
+      "layout": "diagram-centered",
+      "visual": {
+        "type": "none",
+        "motif": null,
+        "query": null,
+        "value": null,
+        "xLabel": null,
+        "yLabel": null
+      },
+      "transition": "none",
+      "transitionOptions": null,
+      "effects": [],
+      "camera": {
+        "motion": "static",
+        "target": "center",
+        "intensity": "subtle",
+        "startProgress": 0,
+        "endProgress": 1
+      },
+      "choreography": [],
+      "beats": [
+        {
+          "text": "아니 예시랑 똑같아야지.",
+          "emphasis": "high",
+          "pauseAfterMs": 120,
+          "delivery": "normal",
+          "visualPriority": "high",
+          "keyword": "예시",
+          "visualCue": null
+        },
+        {
+          "text": "이렇게 보냈더니",
+          "emphasis": "mid",
+          "pauseAfterMs": 120,
+          "delivery": "normal",
+          "visualPriority": "high",
+          "keyword": null,
+          "visualCue": null
+        },
+        {
+          "text": "10분쯤 뒤에 고쳐졌어요.",
+          "emphasis": "mid",
+          "pauseAfterMs": 120,
+          "delivery": "normal",
+          "visualPriority": "high",
+          "keyword": "10분",
+          "visualCue": null
+        },
+        {
+          "text": "같은 글씨가 이제 94퍼센트예요.",
+          "emphasis": "high",
+          "pauseAfterMs": 120,
+          "delivery": "normal",
+          "visualPriority": "high",
+          "keyword": "94퍼센트",
+          "visualCue": null
+        }
+      ],
+      "headline": "한마디 더",
+      "subline": null,
+      "narration": "아니 예시랑 똑같아야지. 이렇게 보냈더니 10분쯤 뒤에 고쳐졌어요. 같은 글씨가 이제 94퍼센트예요.",
+      "holdAfterSeconds": 0,
+      "comparisonLeft": null,
+      "comparisonRight": null,
+      "imageQuery": null,
+      "image": null,
+      "phoneStory": {
+        "headline": "한마디 더",
+        "clock": "12월 8일 오후 6:41",
+        "clockNote": "1분 뒤",
+        "cues": [
+          {
+            "do": "clear-bubbles",
+            "beat": 0,
+            "atStart": true
+          },
+          {
+            "do": "type",
+            "beat": 0,
+            "atStart": true,
+            "text": "아니 예시랑 똑같아야지 ㅋㅋ",
+            "prefilled": 2,
+            "seconds": 1.2
+          },
+          {
+            "do": "send",
+            "beat": 1
+          },
+          {
+            "do": "clock",
+            "beat": 2,
+            "time": "10분쯤 뒤",
+            "note": "채점 기준 변경"
+          },
+          {
+            "do": "layer",
+            "beat": 2,
+            "offset": 0.2,
+            "part": "font",
+            "x": 760,
+            "seconds": 0.6
+          },
+          {
+            "do": "clear-bubbles",
+            "beat": 2,
+            "offset": 0.8
+          },
+          {
+            "do": "composer",
+            "beat": 3,
+            "offset": -0.5,
+            "show": false
+          },
+          {
+            "do": "phone",
+            "beat": 3,
+            "offset": -0.5,
+            "seconds": 0.5,
+            "x": -98,
+            "y": 0,
+            "scale": 1.35
+          },
+          {
+            "do": "screen",
+            "beat": 3,
+            "offset": 0.05,
+            "name": "score-94"
+          },
+          {
+            "do": "camera",
+            "beat": 3,
+            "offset": 0.05,
+            "x": 0,
+            "y": -318,
+            "scale": 1,
+            "seconds": 0.4
+          },
+          {
+            "do": "headline",
+            "beat": 3,
+            "offset": 0.5,
+            "text": "94%",
+            "size": "big"
+          },
+          {
+            "do": "glow",
+            "beat": 3,
+            "offset": 0.5
+          }
+        ]
+      },
+      "narrationAudio": {
+        "file": "articles/hanja-writing-app/voice/scene-04.mp3"
+      }
+    },
+    {
+      "presenter": null,
+      "backgroundVideo": null,
+      "visualStory": {
+        "initial": "토스에 나온 한자쓰기 화면",
+        "trigger": "대답 답 글자를 연다",
+        "change": "뜻 첫머리의 젖을 답을 크게 보여 주고 다른 글자도 차례로 넘긴다",
+        "invariant": "같은 휴대폰 한 대와 같은 손글씨가 이어진다.",
+        "result": "같은 글자들이 바른 뜻으로 바뀐다"
+      },
+      "kind": "statement",
+      "layout": "diagram-centered",
+      "visual": {
+        "type": "none",
+        "motif": null,
+        "query": null,
+        "value": null,
+        "xLabel": null,
+        "yLabel": null
+      },
+      "transition": "none",
+      "transitionOptions": null,
+      "effects": [],
+      "camera": {
+        "motion": "static",
+        "target": "center",
+        "intensity": "subtle",
+        "startProgress": 0,
+        "endProgress": 1
+      },
+      "choreography": [],
+      "beats": [
+        {
+          "text": "8일 만에 토스에 나왔는데,",
+          "emphasis": "mid",
+          "pauseAfterMs": 120,
+          "delivery": "normal",
+          "visualPriority": "high",
+          "keyword": "토스",
+          "visualCue": null
+        },
+        {
+          "text": "틀린 게 또 있었어요.",
+          "emphasis": "mid",
+          "pauseAfterMs": 120,
+          "delivery": "normal",
+          "visualPriority": "high",
+          "keyword": "틀린",
+          "visualCue": null
+        },
+        {
+          "text": "대답 답의 뜻이 엉뚱하게 나왔거든요.",
+          "emphasis": "high",
+          "pauseAfterMs": 120,
+          "delivery": "normal",
+          "visualPriority": "high",
+          "keyword": "대답 답",
+          "visualCue": null
+        },
+        {
+          "text": "이번에는 AI가 찾았어요.",
+          "emphasis": "mid",
+          "pauseAfterMs": 120,
+          "delivery": "normal",
+          "visualPriority": "high",
+          "keyword": "AI",
+          "visualCue": null
+        },
+        {
+          "text": "천 글자를 사전과 맞춰 보고,",
+          "emphasis": "mid",
+          "pauseAfterMs": 120,
+          "delivery": "normal",
+          "visualPriority": "high",
+          "keyword": "사전",
+          "visualCue": null
+        },
+        {
+          "text": "227글자를 고쳤어요.",
+          "emphasis": "high",
+          "pauseAfterMs": 120,
+          "delivery": "normal",
+          "visualPriority": "high",
+          "keyword": "227",
+          "visualCue": null
+        }
+      ],
+      "headline": "토스에\n나왔는데",
+      "subline": null,
+      "narration": "8일 만에 토스에 나왔는데, 틀린 게 또 있었어요. 대답 답의 뜻이 엉뚱하게 나왔거든요. 이번에는 AI가 찾았어요. 천 글자를 사전과 맞춰 보고, 227글자를 고쳤어요.",
+      "holdAfterSeconds": 0,
+      "comparisonLeft": null,
+      "comparisonRight": null,
+      "imageQuery": null,
+      "image": null,
+      "phoneStory": {
+        "headline": "토스에\n나왔는데",
+        "clock": "12월 9일",
+        "clockNote": "토스 첫 출시",
+        "cues": [
+          {
+            "do": "camera",
+            "beat": 0,
+            "atStart": true,
+            "seconds": 0,
+            "x": 0,
+            "y": 0,
+            "scale": 1
+          },
+          {
+            "do": "screen",
+            "beat": 0,
+            "atStart": true,
+            "name": "toss",
+            "slide": true
+          },
+          {
+            "do": "screen",
+            "beat": 1,
+            "offset": 0.1,
+            "name": "dap-before",
+            "slide": true
+          },
+          {
+            "do": "headline",
+            "beat": 2,
+            "offset": -0.1,
+            "text": "대답 답이\n‘젖을 답’으로"
+          },
+          {
+            "do": "clock",
+            "beat": 2,
+            "offset": -0.1,
+            "time": "12월 12일",
+            "note": "뜻 확인"
+          },
+          {
+            "do": "camera",
+            "beat": 2,
+            "offset": 0,
+            "x": -121,
+            "y": -535,
+            "scale": 1.45,
+            "seconds": 0.7
+          },
+          {
+            "do": "screen",
+            "beat": 3,
+            "offset": 0.2,
+            "name": "je-before",
+            "cut": true
+          },
+          {
+            "do": "headline",
+            "beat": 3,
+            "offset": 0.2,
+            "text": "제목 제는\n‘이마 제’로"
+          },
+          {
+            "do": "screen",
+            "beat": 4,
+            "offset": 0.1,
+            "name": "chong-before",
+            "cut": true
+          },
+          {
+            "do": "headline",
+            "beat": 4,
+            "offset": 0.1,
+            "text": "총 총은\n‘도끼 구멍 총’으로"
+          },
+          {
+            "do": "screen",
+            "beat": 5,
+            "offset": 0,
+            "name": "chong-after",
+            "cut": true
+          },
+          {
+            "do": "headline",
+            "beat": 5,
+            "offset": 0,
+            "text": "227자",
+            "size": "big"
+          },
+          {
+            "do": "clock",
+            "beat": 5,
+            "offset": 0,
+            "time": "8급~4급 1,000자 가운데"
+          },
+          {
+            "do": "glow",
+            "beat": 5
+          },
+          {
+            "do": "screen",
+            "beat": 5,
+            "offset": 0.65,
+            "name": "je-after",
+            "cut": true
+          },
+          {
+            "do": "screen",
+            "beat": 5,
+            "offset": 1.2,
+            "name": "dap-after",
+            "cut": true
+          }
+        ]
+      },
+      "narrationAudio": {
+        "file": "articles/hanja-writing-app/voice/scene-05.mp3"
+      }
+    },
+    {
+      "presenter": null,
+      "backgroundVideo": null,
+      "visualStory": {
+        "initial": "첫 글자 一의 필기판",
+        "trigger": "한 획을 긋기 시작한다",
+        "change": "획이 끝까지 이어진다",
+        "invariant": "같은 휴대폰 한 대와 같은 손글씨가 이어진다.",
+        "result": "첫 한마디가 첫 획과 겹쳐 보인다"
+      },
+      "kind": "statement",
+      "layout": "diagram-centered",
+      "visual": {
+        "type": "none",
+        "motif": null,
+        "query": null,
+        "value": null,
+        "xLabel": null,
+        "yLabel": null
+      },
+      "transition": "none",
+      "transitionOptions": null,
+      "effects": [],
+      "camera": {
+        "motion": "static",
+        "target": "center",
+        "intensity": "subtle",
+        "startProgress": 0,
+        "endProgress": 1
+      },
+      "choreography": [],
+      "beats": [
+        {
+          "text": "AI와 앱 만들기,",
+          "emphasis": "mid",
+          "pauseAfterMs": 120,
+          "delivery": "normal",
+          "visualPriority": "high",
+          "keyword": "앱 만들기",
+          "visualCue": null
+        },
+        {
+          "text": "먼 길도 한마디부터 시작입니다",
+          "emphasis": "high",
+          "pauseAfterMs": 120,
+          "delivery": "normal",
+          "visualPriority": "high",
+          "keyword": "한마디",
+          "visualCue": null
+        }
+      ],
+      "headline": "AI와 앱 만들기,\n먼 길도 한마디부터\n시작입니다",
+      "subline": null,
+      "narration": "AI와 앱 만들기, 먼 길도 한마디부터 시작입니다",
+      "holdAfterSeconds": 0,
+      "comparisonLeft": null,
+      "comparisonRight": null,
+      "imageQuery": null,
+      "image": null,
+      "phoneStory": {
+        "headline": "AI와 앱 만들기,\n먼 길도 한마디부터\n시작입니다",
+        "clock": "",
+        "cues": [
+          {
+            "do": "screen",
+            "beat": 0,
+            "atStart": true,
+            "name": "stroke",
+            "cut": true
+          },
+          {
+            "do": "camera",
+            "beat": 0,
+            "atStart": true,
+            "seconds": 0,
+            "x": 0,
+            "y": -268,
+            "scale": 1
+          },
+          {
+            "do": "draw",
+            "beat": 1,
+            "name": "one",
+            "seconds": 2
+          }
+        ]
+      },
+      "narrationAudio": {
+        "file": "articles/hanja-writing-app/voice/scene-06.mp3"
+      }
+    }
+  ],
+  "ctaMinSeconds": 4.4,
+  "narrationAudio": {
+    "rate": 1,
+    "cta": {
+      "file": "articles/hanja-writing-app/voice/cta.mp3"
+    }
+  }
+}

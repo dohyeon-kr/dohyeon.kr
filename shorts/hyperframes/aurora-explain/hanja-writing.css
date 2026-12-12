@@ -1,0 +1,10 @@
+/* Captures of the hanja writing app, with the handwriting kept as vectors on top. */
+.hw-overlay{position:absolute;left:0;top:0;width:536px;height:1165px;overflow:visible}
+.hw-overlay [data-part]{opacity:0}
+.hw-ink{fill:none;stroke:#20242c;stroke-width:8;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1000 1000;stroke-dashoffset:1000;opacity:0}
+.hw-ink--done{stroke-dasharray:none;stroke-dashoffset:0;opacity:1}
+.hw-guide{fill:#b3bdca}
+.hw-font{fill:#1c64dc;fill-opacity:.72}
+/* The first web version is a long page; the camera scrolls it. */
+.ps-firstscreen{overflow:visible}
+.ps-firstscreen>img{height:auto}

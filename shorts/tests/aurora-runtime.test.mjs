@@ -229,7 +229,7 @@ test('Aurora final audio preparation keeps the composition presenter-less', asyn
   assert.match(source, /template\.id === 'aurora-explain'/);
   assert.match(source, /manifest\.presenterOverlay = null/);
   assert.match(source, /for \(const scene of manifest\.scenes\) scene\.presenter = null/);
-  assert.match(source, /SHORTS_TTS_RATE \|\| '1\.25'/);
+  assert.match(source, /SHORTS_TTS_VOICE \|\| 'alloy'/);
 });
 
 test('shared storyboard and final workflows accept aurora-explain only on HyperFrames', async () => {

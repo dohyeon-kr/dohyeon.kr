@@ -1,7 +1,10 @@
 // Aurora stage in which one phone grows as chat messages arrive.
 // Manifests only name known parts and screens; markup stays owned by the theme.
 import {captionsFromBeatTimings, estimatedBeatTimings} from './caption-alignment.mjs';
+import {EARTH_FONT, EARTH_GUIDE, EARTH_INK} from './hanja-writing-shapes.mjs';
+import {DEFAULT_TTS_RATE} from './narration-audio.mjs';
 
+// Measured at the default 1.25x; slower narration stretches the estimate with it.
 const ESTIMATED_CHARS_PER_SECOND = 8.2;
 const escapeHtml = value => String(value ?? '')
   .replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;')
@@ -13,9 +16,37 @@ const icon = (body, size, color) => `<svg width="${size}" height="${size}" viewB
 const TICKET = '<path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/><path d="M13 5v2M13 17v2M13 11v2"/>';
 const FEATHER = '<path d="M12.67 19a2 2 0 0 0 1.416-.588l6.154-6.172a6 6 0 0 0-8.49-8.49L5.586 9.914A2 2 0 0 0 5 11.328V18a1 1 0 0 0 1 1z"/><path d="M16 8 2 22M17.5 15H9"/>';
 
+// Overlays share the capture's pixel grid, so ink and glyphs land exactly on the photographed board.
+const capture = body => `<svg class="hw-overlay" viewBox="0 0 923 2006" aria-hidden="true">${body}</svg>`;
+const ink = (id, paths, dy = 0) => `<g transform="translate(0 ${dy})">${paths.map((d, n) => `<path id="${id}-${n}" class="hw-ink" pathLength="1000" d="${d}"/>`).join('')}</g>`;
+const shot = name => `<img src="media/${name}.webp" alt=""/>`;
+
 export const PHONE_APPS = {
+  'hanja-writing': {
+    assetDir: 'articles/hanja-writing-app',
+    css: 'hanja-writing.css',
+    assets: ['first-version', 'trace', 'score-28', 'score-blank', 'score-94', 'toss-read', 'first-stroke',
+      ...['dap', 'je', 'chong'].flatMap(name => [`${name}-before`, `${name}-after`])].map(name => `${name}.webp`),
+    parts: ['guide', 'font', 'board-ink'],
+    levels: [],
+    icons: [],
+    // Strokes that a `draw` cue writes one after another.
+    strokes: {earth: EARTH_INK.map((_, n) => `hw-earth-${n}`), one: ['hw-one-0']},
+    screens: {
+      first: shot('first-version'),
+      trace: shot('trace') + capture(ink('hw-earth', EARTH_INK)),
+      'score-28': shot('score-28'),
+      // The same capture with its board emptied, so both glyphs can move under the handwriting.
+      overlap: shot('score-blank') + capture(`<g data-part="guide"><g class="hw-guide" transform="translate(47 759) scale(.8096) translate(0 900) scale(1 -1)">${EARTH_GUIDE.map(d => `<path d="${d}"/>`).join('')}</g></g><g data-part="font"><path class="hw-font" d="${EARTH_FONT}"/></g><g data-part="board-ink">${EARTH_INK.map(d => `<path class="hw-ink hw-ink--done" transform="translate(0 28)" d="${d}"/>`).join('')}</g>`),
+      'score-94': shot('score-94'),
+      toss: shot('toss-read'),
+      ...Object.fromEntries(['dap', 'je', 'chong'].flatMap(name => [`${name}-before`, `${name}-after`]).map(name => [name, shot(name)])),
+      stroke: shot('first-stroke') + capture(ink('hw-one', ['M152 1168 C300 1150 560 1140 795 1113'])),
+    },
+  },
   'ne-saenggak': {
     assetDir: 'articles/ai-letter-app',
+    css: 'ne-saenggak.css',
     assets: ['nanum-myeongjo-subset.woff2', 'first-stamp.webp', 'mailbox-in-app.webp', 'app-final.webp',
       ...[0, 1, 2, 3].map(n => `home-${n}.webp`), ...[1, 2, 3, 4].map(n => `icon-${n}.webp`)],
     parts: ['head', 'ticket', 'title', 'tagline', 'card', 'ticket-button', 'mailbox', 'read'],
@@ -32,7 +63,7 @@ export const PHONE_APPS = {
   },
 };
 
-const CUES = new Set(['type', 'send', 'clear-bubbles', 'show', 'remove', 'hide', 'screen', 'blank', 'level', 'icon', 'camera', 'phone', 'glow', 'finale', 'finale-out', 'idle', 'clock']);
+const CUES = new Set(['type', 'send', 'clear-bubbles', 'show', 'remove', 'hide', 'screen', 'blank', 'level', 'icon', 'camera', 'phone', 'glow', 'finale', 'finale-out', 'idle', 'clock', 'draw', 'layer', 'headline', 'composer']);
 
 export const isPhoneStory = scene => Boolean(scene?.phoneStory);
 
@@ -53,6 +84,8 @@ export function validatePhoneStory(manifest) {
       if (cue.do === 'screen' && !app.screens[cue.name]) throw new Error(`${where}: unknown screen ${cue.name}`);
       if (cue.do === 'level' && !app.levels[cue.value]) throw new Error(`${where}: unknown level ${cue.value}`);
       if (cue.do === 'icon' && !app.icons[cue.value - 1]) throw new Error(`${where}: unknown icon ${cue.value}`);
+      if (cue.do === 'draw' && !app.strokes?.[cue.name]) throw new Error(`${where}: unknown strokes ${cue.name}`);
+      if (cue.do === 'layer' && !app.parts.includes(cue.part)) throw new Error(`${where}: unknown part ${cue.part}`);
       if (cue.do === 'type') {
         if (pending) throw new Error(`${where}: "${pending}" was never sent.`);
         pending = cue.text;
@@ -66,12 +99,12 @@ export function validatePhoneStory(manifest) {
   if (pending) throw new Error(`phoneStory: "${pending}" was never sent.`);
 }
 
-export function phoneSceneDuration(scene) {
+export function phoneSceneDuration(scene, rate = DEFAULT_TTS_RATE) {
   const prepared = Number(scene.audioDurationSeconds);
   if (prepared > 0) return Math.max(2.2, prepared + .28);
-  return Math.max(2.2, speechEstimate(scene) + Number(scene.holdAfterSeconds ?? 0) + .28);
+  return Math.max(2.2, speechEstimate(scene, rate) + Number(scene.holdAfterSeconds ?? 0) + .28);
 }
-const speechEstimate = scene => scene.narration.replace(/\s/g, '').length / ESTIMATED_CHARS_PER_SECOND;
+const speechEstimate = (scene, rate = DEFAULT_TTS_RATE) => scene.narration.replace(/\s/g, '').length / (ESTIMATED_CHARS_PER_SECOND * rate / DEFAULT_TTS_RATE);
 
 export function renderPhoneStory({manifest, scenes, ambient}) {
   const app = PHONE_APPS[manifest.phoneApp];
@@ -83,13 +116,14 @@ export function renderPhoneStory({manifest, scenes, ambient}) {
   const heads = [], clocks = [], drafts = [], bubbles = [], captions = [];
   let live = [], openDraft = null, idleFrom = null, currentScreen = null, finale = '';
 
-  const swap = (list, prefix, markup, at) => {
+  const swap = (list, prefix, markup, at, gap = .16) => {
     const id = `${prefix}-${list.length}`;
     if (list.length) to(`#${prefix}-${list.length - 1}`, {opacity: 0, y: -14}, .2, at, '"power2.in"');
     list.push(markup(id));
     if (at <= .01) set(`#${id}`, {opacity: 1}, 0);
-    else { set(`#${id}`, {y: 18}, at); to(`#${id}`, {opacity: 1, y: 0}, .36, at + .16); }
+    else { set(`#${id}`, {y: 18}, at); to(`#${id}`, {opacity: 1, y: 0}, .36, at + gap); }
   };
+  const showHead = (text, size, at, gap) => swap(heads, 'ps-head', id => `<h1 id="${id}" class="ps-head${size === 'big' ? ' ps-head--big' : text.split('\n').length > 2 ? ' ps-head--tall' : ''}">${escapeHtml(text)}</h1>`, at, gap);
   const showClock = (time, note, at) => swap(clocks, 'ps-clock', id => `<div id="${id}" class="ps-clock"><span>${escapeHtml(time)}</span>${note ? `<em>${escapeHtml(note)}</em>` : ''}</div>`, at);
   const stopIdle = at => {
     if (idleFrom === null) return;
@@ -99,10 +133,10 @@ export function renderPhoneStory({manifest, scenes, ambient}) {
     idleFrom = null;
   };
 
-  for (const {scene, index, start, duration} of scenes) {
-    const timings = scene.beatTimings ?? estimatedBeatTimings(scene.beats, speechEstimate(scene));
+  for (const {scene, index, start, duration, rate} of scenes) {
+    const timings = scene.beatTimings ?? estimatedBeatTimings(scene.beats, speechEstimate(scene, rate));
     const story = scene.phoneStory;
-    if (story.headline) swap(heads, 'ps-head', id => `<h1 id="${id}" class="ps-head${story.headline.split('\n').length > 2 ? ' ps-head--tall' : ''}">${escapeHtml(story.headline)}</h1>`, start);
+    if (story.headline) showHead(story.headline, '', start);
     if (story.clock) showClock(story.clock, story.clockNote, start);
     else if (story.clock === '' && clocks.length) to(`#ps-clock-${clocks.length - 1}`, {opacity: 0}, .2, start);
 
@@ -178,7 +212,9 @@ export function renderPhoneStory({manifest, scenes, ambient}) {
         case 'camera':
           if (Number(cue.seconds) === 0) set('.ps-zoom', {x: cue.x, y: cue.y, scale: cue.scale}, at);
           else to('.ps-zoom', {x: cue.x, y: cue.y, scale: cue.scale}, Number(cue.seconds ?? .6), at, '"power3.inOut"'); break;
-        case 'phone': to('.ps-phone', {x: cue.x, y: cue.y, scale: cue.scale}, Number(cue.seconds ?? .6), at, '"power3.inOut"'); break;
+        case 'phone':
+          if (Number(cue.seconds) === 0) set('.ps-phone', {x: cue.x, y: cue.y, scale: cue.scale}, at);
+          else to('.ps-phone', {x: cue.x, y: cue.y, scale: cue.scale}, Number(cue.seconds ?? .6), at, '"power3.inOut"'); break;
         case 'finale': {
           finale = `<div class="ps-finale">${cue.rows.map((row, n) => `${n ? `<svg id="ps-finale-line" width="12" height="104" viewBox="0 0 12 104" aria-hidden="true"><line x1="6" y1="4" x2="6" y2="100" stroke="#54dcff" stroke-width="5" stroke-linecap="round" stroke-dasharray="2 14"/></svg>` : ''}<div id="ps-finale-${n}"><time>${escapeHtml(row.time)}</time><p>${escapeHtml(row.text)}</p>${row.icon ? `<img src="media/${app.icons[row.icon - 1]}.webp" alt=""/>` : ''}</div>`).join('')}</div>`;
           set('.ps-finale', {opacity: 1}, at);
@@ -188,6 +224,31 @@ export function renderPhoneStory({manifest, scenes, ambient}) {
         }
         case 'finale-out': to('.ps-finale', {opacity: 0}, .25, at); to('.ps-composer', {opacity: 1}, .3, at + .3); to('.ps-stage', {height: 764}, .6, at); set('.ps-stage', {maskImage: STAGE_FADE, webkitMaskImage: STAGE_FADE}, at); break;
         case 'clock': showClock(cue.time, cue.note, at); break;
+        case 'headline': showHead(cue.text, cue.size, at, .2); break;
+        case 'draw': {
+          const strokes = app.strokes[cue.name];
+          // GSAP rounds pixel values, so a stroke is 1000 units long instead of 1.
+          // `drawn` starts the first stroke partway, so the opening frame already shows writing.
+          const drawn = Number(cue.drawn ?? 0), step = Number(cue.seconds ?? 1.2) / strokes.length;
+          strokes.forEach((id, n) => {
+            const when = at + n * step;
+            set(`#${id}`, {opacity: 1, strokeDashoffset: n ? 1000 : Math.round(1000 * (1 - drawn))}, when);
+            to(`#${id}`, {strokeDashoffset: 0}, step * .86, when, '"power1.inOut"');
+          });
+          break;
+        }
+        case 'layer': {
+          const props = Object.fromEntries(['x', 'y', 'opacity'].filter(key => cue[key] != null).map(key => [key, cue[key]]));
+          if (Number(cue.seconds) === 0) set(`[data-part="${cue.part}"]`, props, at);
+          else to(`[data-part="${cue.part}"]`, props, Number(cue.seconds ?? .5), at, '"power3.inOut"');
+          break;
+        }
+        // Without the chat box the phone may use the space down to the caption.
+        case 'composer':
+          if (at <= 0) { set('.ps-composer', {opacity: cue.show ? 1 : 0}, 0); set('.ps-stage', {height: cue.show ? 764 : 880}, 0); break; }
+          to('.ps-composer', {opacity: cue.show ? 1 : 0}, .25, at);
+          to('.ps-stage', {height: cue.show ? 764 : 880}, .5, at, '"power3.inOut"');
+          break;
         case 'idle': idleFrom = at; to('.ps-composer-focus', {opacity: 1}, .3, at); break;
       }
     }

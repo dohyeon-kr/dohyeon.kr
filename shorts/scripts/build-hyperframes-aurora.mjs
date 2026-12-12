@@ -4,6 +4,7 @@ import process from 'node:process';
 import {withBlogCta, BLOG_CTA_ID, BLOG_URL} from './blog-cta.mjs';
 import {assertAuroraStrictLayout, auroraNodePosition, inferAuroraRole} from './aurora-strict-layout.mjs';
 import {captionsFromBeatTimings} from './caption-alignment.mjs';
+import {environmentRate, sceneNarration, validateNarrationAudio} from './narration-audio.mjs';
 import {PHONE_APPS, isPhoneStory, phoneSceneDuration, renderPhoneStory, validatePhoneStory} from './aurora-phone-story.mjs';
 
 const repoRoot = path.resolve(import.meta.dirname, '../..');
@@ -58,6 +59,8 @@ manifest.presenterOverlay = null;
 for (const scene of manifest.scenes) scene.presenter = null;
 assertAuroraStrictLayout(manifest);
 validatePhoneStory(manifest);
+validateNarrationAudio(manifest);
+const defaultRate = environmentRate();
 const phoneStory = manifest.scenes.some(isPhoneStory);
 const phoneScenes = [];
 
@@ -81,7 +84,8 @@ await Promise.all([
 
 if (phoneStory) {
   const app = PHONE_APPS[manifest.phoneApp];
-  await fs.copyFile(path.join(themeRoot, 'phone-story.css'), path.join(outputDir, 'phone-story.css'));
+  const css = await Promise.all(['phone-story.css', app.css].filter(Boolean).map(name => fs.readFile(path.join(themeRoot, name), 'utf8')));
+  await fs.writeFile(path.join(outputDir, 'phone-story.css'), css.join('\n'));
   await Promise.all(app.assets.map(name => fs.copyFile(path.join(publicRoot, app.assetDir, name), path.join(outputDir, 'media', name))));
 }
 
@@ -320,14 +324,15 @@ let cursor = 0;
 for (const [index, scene] of manifest.scenes.entries()) {
   const number = index + 1;
   const id = `scene-${String(number).padStart(2, '0')}`;
-  const duration = isPhoneStory(scene) ? phoneSceneDuration(scene) : sceneDuration(scene);
+  const {rate} = sceneNarration(manifest, scene, {defaultRate});
+  const duration = isPhoneStory(scene) ? phoneSceneDuration(scene, rate) : sceneDuration(scene);
   const start = cursor;
   cursor += duration;
   const audio = scene.audioPath ? await copyPreparedMedia(scene.audioPath, `${id}-audio`) : null;
   if (audio) audioTracks.push(`<audio id="audio-${id}" data-start="${start.toFixed(3)}" data-track-index="${100 + number}" src="${escapeHtml(audio)}" data-volume="1"></audio>`);
 
   if (isPhoneStory(scene)) {
-    phoneScenes.push({scene, index, start, duration});
+    phoneScenes.push({scene, index, start, duration, rate});
     timings.push({index: number, id, startSeconds: start, durationSeconds: duration, snapshotSeconds: start + duration * .72});
     continue;
   }

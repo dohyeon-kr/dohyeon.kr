@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
 import {renderPhoneStory, phoneSceneDuration, validatePhoneStory} from '../scripts/aurora-phone-story.mjs';
 
-const load = async () => JSON.parse(await fs.readFile(new URL('../content/ai-letter-app/candidate-01.json', import.meta.url), 'utf8'));
+const load = async (name = 'ai-letter-app') => JSON.parse(await fs.readFile(new URL(`../content/${name}/candidate-01.json`, import.meta.url), 'utf8'));
 const render = manifest => {
   let start = 0;
   const scenes = manifest.scenes.map((scene, index) => {
@@ -38,4 +38,24 @@ test('escapes message text', async () => {
   const manifest = await load();
   manifest.scenes[0].phoneStory.cues[0].text = '<script>';
   assert.ok(!render(manifest).markup.includes('<script>'));
+});
+
+test('the hanja story writes the captured strokes before the score appears', async () => {
+  const manifest = await load('hanja-writing-app');
+  validatePhoneStory(manifest);
+  const {markup, timeline} = render(manifest);
+  assert.ok(timeline.some(line => line.startsWith('gsap.set("#hw-earth-0"')), 'the first frame already shows writing');
+  // GSAP rounds pixel values, so a 0-1 dash would jump instead of being drawn.
+  assert.ok(markup.includes('pathLength="1000"'));
+  const at = text => Number(timeline.find(line => line.includes(text)).match(/([\d.]+)\);$/)[1]);
+  assert.ok(at('#ps-screen-score-28') < 2, 'the 28% result lands within two seconds');
+  assert.doesNotMatch(timeline.join(''), /NaN|undefined|Infinity/);
+  manifest.scenes[0].phoneStory.cues.find(cue => cue.do === 'draw').name = 'nope';
+  assert.throws(() => validatePhoneStory(manifest), /unknown strokes/);
+});
+
+test('slower narration stretches the estimated scene', () => {
+  const scene = {narration: '가'.repeat(82)};
+  assert.equal(phoneSceneDuration(scene).toFixed(2), '10.28');
+  assert.equal(phoneSceneDuration(scene, 1).toFixed(2), '12.78');
 });
