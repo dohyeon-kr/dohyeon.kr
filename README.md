@@ -397,3 +397,10 @@ Ghost Admin → Settings → Design → Customize. The key is stored in the Ghos
 this public repository. Only `page_view` is sent, with the path and no query, plus a
 SHA-256 hash of a random browser id. GA4 and the visitor counter are unchanged.
 `assets/js/service-metrics.js` is copied from the metrics repository (`clients/web/metrics.js`).
+
+## Visit-record notice
+
+`https://dohyeon.kr/privacy/` is the static page `themes/monoliquid/assets/privacy/index.html`,
+mapped by the Nginx site config. It covers the portfolio, JUDO STUDIO, the blog and the link page.
+Its switch sets the `metrics_optout=1` cookie for `dohyeon.kr`, which the service metrics client
+reads on every site. Update the page whenever collected fields, retention or log rotation change.

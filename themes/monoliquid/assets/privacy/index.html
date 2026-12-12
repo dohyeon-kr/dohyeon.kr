@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="ko">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#000000">
+    <title>방문 기록 안내 - dohyeon.kr</title>
+    <meta name="description" content="포트폴리오, JUDO STUDIO, 블로그, 링크 모음에서 어떤 방문 기록을 모으는지와 끄는 방법을 안내해요.">
+    <link rel="canonical" href="https://dohyeon.kr/privacy/">
+    <link rel="stylesheet" href="/assets/css/screen.css">
+    <style>
+        .records-nav { padding: 14px; border-bottom: 1px solid var(--color-frame); font-weight: 800; }
+        .records-switch { padding: 18px; border: 2px solid var(--color-frame); }
+        .records-switch p { margin: 0 0 12px; }
+        .records-switch [role="status"] { font-weight: 800; }
+        .records-switch button { font: inherit; font-weight: 800; padding: 10px 18px; border: 0; background: var(--color-frame); color: var(--color-canvas); cursor: pointer; }
+        .records-switch button:focus-visible { outline: 3px solid var(--color-metal-3); outline-offset: 3px; }
+    </style>
+</head>
+<body>
+    <a class="skip-link" href="#main-content">본문으로 바로가기</a>
+    <div class="site-shell">
+        <header class="records-nav"><a href="/">← 블로그 홈</a></header>
+        <main id="main-content" class="site-main">
+            <article class="article">
+                <header class="article-header">
+                    <h1>방문 기록 안내</h1>
+                    <p class="article-header__dek">어떤 기록을 왜 모으는지, 어떻게 끄는지 알려 드려요.</p>
+                </header>
+                <section class="gh-content">
+                    <p>이 안내는 <a href="https://portfolio.dohyeon.kr/">포트폴리오</a>, <a href="https://studio.dohyeon.kr/">JUDO STUDIO</a>, <a href="https://dohyeon.kr/">블로그</a>, <a href="https://link.dohyeon.kr/">링크 모음</a>에 적용돼요.</p>
+
+                    <h2>모으는 기록</h2>
+                    <ul>
+                        <li><strong>방문</strong>: 열어 본 페이지 주소와 시각. 주소 뒤에 붙는 검색어나 추적 값은 빼요.</li>
+                        <li><strong>PDF 보기</strong>: 포트폴리오에서 PDF를 열거나 내려받은 사실과 버튼 위치.</li>
+                        <li><strong>문의 완료</strong>: JUDO STUDIO에서 문의를 접수한 사실과 고른 상담 주제. 이름, 연락처, 문의 내용은 이 기록에 넣지 않아요.</li>
+                        <li><strong>링크 클릭</strong>: 링크 모음에서 누른 링크의 이름.</li>
+                    </ul>
+                    <p>다시 온 방문인지 알기 위해 사이트마다 브라우저에 무작위 번호를 저장해요. 서버에는 이 번호를 해시로 바꾼 값만 보내요. 이 기록에는 이름, 이메일, IP 주소를 저장하지 않아요.</p>
+
+                    <h2>쓰는 곳과 보관 기간</h2>
+                    <p>몇 명이 방문했고 어떤 기능을 썼는지 세어 사이트를 고치는 데만 써요. 직접 운영하는 서버에 400일 동안 보관한 뒤 지워요.</p>
+
+                    <h2 id="off">기록 끄기</h2>
+                    <div class="records-switch">
+                        <p role="status" data-records-status>스크립트가 꺼져 있으면 위 방문 기록도 남지 않아요.</p>
+                        <button type="button" data-records-toggle hidden>방문 기록 끄기</button>
+                    </div>
+                    <p>이 브라우저에서 네 사이트의 방문 기록이 함께 꺼져요. 다음에 사이트를 열 때 저장해 둔 무작위 번호도 지워요. 껐다는 표시는 쿠키 하나로 남겨요. 쿠키를 지우면 설정도 사라지고, Safari는 7일 넘게 방문하지 않으면 지울 수 있어요. 그때는 다시 꺼 주세요. 아래 Google Analytics는 이 버튼으로 꺼지지 않아요.</p>
+
+                    <h2>Google Analytics</h2>
+                    <p>포트폴리오, JUDO STUDIO, 블로그에서는 Google Analytics 4도 써요. 쿠키로 방문을 구분하고 방문한 페이지, 들어온 경로, 브라우저와 기기 종류, 대략적인 지역 같은 정보를 Google에 보내요. 링크 모음에서는 쓰지 않아요. 끄려면 <a href="https://tools.google.com/dlpage/gaoptout?hl=ko" rel="noopener noreferrer">Google의 차단 프로그램</a>을 쓰거나 브라우저에서 추적을 막아 주세요.</p>
+
+                    <h2>서버 접속 기록</h2>
+                    <p>포트폴리오, 블로그, 링크 모음의 웹 서버는 장애와 공격을 확인하려고 접속 기록을 따로 남겨요. 여기에는 IP 주소, 요청한 주소, 브라우저 정보가 들어가고 약 2주 뒤 지워요. 위 방문 기록과 합치지 않아요.</p>
+
+                    <h2>문의</h2>
+                    <p>궁금한 점은 <a href="https://portfolio.dohyeon.kr/#contact">포트폴리오의 연락 창구</a>로 보내 주세요. JUDO STUDIO에 문의할 때 남긴 정보는 <a href="https://studio.dohyeon.kr/privacy">JUDO STUDIO 개인정보 안내</a>에서 따로 설명해요.</p>
+                    <p>2026년 12월 12일 기준</p>
+                </section>
+            </article>
+        </main>
+    </div>
+    <script defer src="/assets/privacy/records.js"></script>
+</body>
+</html>
