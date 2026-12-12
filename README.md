@@ -389,6 +389,15 @@ production blog, migrate the compose file to MySQL 8 and set
 `GHOST_NODE_ENV=production`. Database migration is managed separately from the deployment workflow; the
 current SQLite setup can receive verified theme and service updates.
 
+## Service metrics
+
+The theme can report visits to the [service metrics](https://github.com/dohyeon-kr/metrics)
+collector. It is off until the custom theme setting `metrics_write_key` is filled in at
+Ghost Admin → Settings → Design → Customize. The key is stored in the Ghost database, never in
+this public repository. Only `page_view` is sent, with the path and no query, plus a
+SHA-256 hash of a random browser id. GA4 and the visitor counter are unchanged.
+`assets/js/service-metrics.js` is copied from the metrics repository (`clients/web/metrics.js`).
+
 ## Visit-record notice
 
 `https://dohyeon.kr/privacy/` is the static page `themes/monoliquid/assets/privacy/index.html`,
