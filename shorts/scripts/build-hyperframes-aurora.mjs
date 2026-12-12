@@ -4,6 +4,7 @@ import process from 'node:process';
 import {withBlogCta, BLOG_CTA_ID, BLOG_URL} from './blog-cta.mjs';
 import {assertAuroraStrictLayout, auroraNodePosition, inferAuroraRole} from './aurora-strict-layout.mjs';
 import {captionsFromBeatTimings} from './caption-alignment.mjs';
+import {PHONE_APPS, isPhoneStory, phoneSceneDuration, renderPhoneStory, validatePhoneStory} from './aurora-phone-story.mjs';
 
 const repoRoot = path.resolve(import.meta.dirname, '../..');
 const shortsRoot = path.join(repoRoot, 'shorts');
@@ -56,6 +57,9 @@ if (preparedArg) {
 manifest.presenterOverlay = null;
 for (const scene of manifest.scenes) scene.presenter = null;
 assertAuroraStrictLayout(manifest);
+validatePhoneStory(manifest);
+const phoneStory = manifest.scenes.some(isPhoneStory);
+const phoneScenes = [];
 
 const slug = safeName(path.basename(path.dirname(manifestPath)));
 const candidateId = safeName(candidate.id || path.basename(manifestPath, '.json'));
@@ -74,6 +78,12 @@ await Promise.all([
   fs.copyFile(path.join(themeRoot, 'theme.css'), path.join(outputDir, 'theme.css')),
   fs.copyFile(path.join(repoRoot, 'themes', 'monoliquid', 'assets', 'fonts', 'pretendard-variable.woff2'), path.join(outputDir, 'fonts', 'pretendard-variable.woff2')),
 ]);
+
+if (phoneStory) {
+  const app = PHONE_APPS[manifest.phoneApp];
+  await fs.copyFile(path.join(themeRoot, 'phone-story.css'), path.join(outputDir, 'phone-story.css'));
+  await Promise.all(app.assets.map(name => fs.copyFile(path.join(publicRoot, app.assetDir, name), path.join(outputDir, 'media', name))));
+}
 
 async function copyPreparedMedia(relativePath, targetName) {
   if (!relativePath) return null;
@@ -310,11 +320,17 @@ let cursor = 0;
 for (const [index, scene] of manifest.scenes.entries()) {
   const number = index + 1;
   const id = `scene-${String(number).padStart(2, '0')}`;
-  const duration = sceneDuration(scene);
+  const duration = isPhoneStory(scene) ? phoneSceneDuration(scene) : sceneDuration(scene);
   const start = cursor;
   cursor += duration;
   const audio = scene.audioPath ? await copyPreparedMedia(scene.audioPath, `${id}-audio`) : null;
   if (audio) audioTracks.push(`<audio id="audio-${id}" data-start="${start.toFixed(3)}" data-track-index="${100 + number}" src="${escapeHtml(audio)}" data-volume="1"></audio>`);
+
+  if (isPhoneStory(scene)) {
+    phoneScenes.push({scene, index, start, duration});
+    timings.push({index: number, id, startSeconds: start, durationSeconds: duration, snapshotSeconds: start + duration * .72});
+    continue;
+  }
 
   if (scene.commonPage === BLOG_CTA_ID) {
     const cta = renderCta(scene, id, start, duration);
@@ -519,6 +535,12 @@ for (const [index, scene] of manifest.scenes.entries()) {
   timings.push({index: number, id, startSeconds: start, durationSeconds: duration, snapshotSeconds: start + duration * .72});
 }
 
+if (phoneStory) {
+  const story = renderPhoneStory({manifest, scenes: phoneScenes, ambient: ambientMarkup()});
+  renderedScenes.unshift(story.markup);
+  timelineStatements.unshift(...story.timeline);
+}
+
 const totalDuration = cursor;
 const timelineSource = `function springEase({response=.5,dampingFraction=1}={}) {
   const w=(2*Math.PI)/response;
@@ -551,7 +573,7 @@ function springPreset(name){
   return springEase({response:.48,dampingFraction:1});
 }
 window.populateAuroraTimeline = function populateAuroraTimeline(tl) {\n  ${timelineStatements.join('\n  ')}\n};\n`;
-const html = `<!doctype html>\n<html lang="ko">\n<head>\n<meta charset="utf-8"/>\n<meta name="viewport" content="width=device-width,initial-scale=1"/>\n<title>${escapeHtml(candidate.candidate?.title || prefix)}</title>\n<link rel="stylesheet" href="tokens.css"/>\n<link rel="stylesheet" href="theme.css"/>\n</head>\n<body>\n<div id="aurora-explain" class="ax-theme" data-composition-id="aurora-explain" data-start="0" data-duration="${totalDuration.toFixed(3)}" data-track-index="0" data-width="1080" data-height="1920">\n${renderedScenes.join('\n')}\n${audioTracks.join('\n')}\n</div>\n<script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>\n<script src="timeline.js"></script>\n<script>window.__timelines=window.__timelines||{};const tl=gsap.timeline({paused:true});window.populateAuroraTimeline(tl);window.__timelines["aurora-explain"]=tl;</script>\n</body>\n</html>\n`;
+const html = `<!doctype html>\n<html lang="ko">\n<head>\n<meta charset="utf-8"/>\n<meta name="viewport" content="width=device-width,initial-scale=1"/>\n<title>${escapeHtml(candidate.candidate?.title || prefix)}</title>\n<link rel="stylesheet" href="tokens.css"/>\n<link rel="stylesheet" href="theme.css"/>${phoneStory ? '\n<link rel="stylesheet" href="phone-story.css"/>' : ''}\n</head>\n<body>\n<div id="aurora-explain" class="ax-theme" data-composition-id="aurora-explain" data-start="0" data-duration="${totalDuration.toFixed(3)}" data-track-index="0" data-width="1080" data-height="1920">\n${renderedScenes.join('\n')}\n${audioTracks.join('\n')}\n</div>\n<script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>\n<script src="timeline.js"></script>\n<script>window.__timelines=window.__timelines||{};const tl=gsap.timeline({paused:true});window.populateAuroraTimeline(tl);window.__timelines["aurora-explain"]=tl;</script>\n</body>\n</html>\n`;
 
 await Promise.all([
   fs.writeFile(path.join(outputDir, 'index.html'), html, 'utf8'),

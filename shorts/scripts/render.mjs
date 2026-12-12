@@ -489,7 +489,7 @@ const main = async () => {
 
     const speechDuration = storyboardOnly || silentPreview ? 3.6 : audioDurationSeconds;
     const presenterEnd = Math.max(0, ...['actions','expressions','mouths'].flatMap(key => (scene.presenter?.[key] ?? []).map(c=>c.end)));
-    const previewDuration = scene.commonPage === 'blog-cta-v1' ? Math.max(6, (speechDuration ?? 3.6) + 1.2) : (storyboardOnly || silentPreview) && scene.presenter != null ? Math.max(speechDuration ?? 3.6,presenterEnd) : speechDuration;
+    const previewDuration = scene.commonPage === 'blog-cta-v1' ? Math.max(6, (speechDuration ?? 3.6) + 1.2) : (storyboardOnly || silentPreview) && scene.presenter != null ? Math.max(speechDuration ?? 3.6,presenterEnd) : speechDuration == null ? null : speechDuration + Number(scene.holdAfterSeconds ?? 0);
     validateScenePresenter(scene, Math.max(2.2,(previewDuration ?? 3.6)+SCENE_TAIL_SECONDS));
     let videoPath = null;
     if (videos[index]) {

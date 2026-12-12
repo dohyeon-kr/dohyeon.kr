@@ -1,0 +1,1011 @@
+{
+  "schemaVersion": 3,
+  "id": "candidate-01",
+  "status": "candidate",
+  "source": {
+    "url": "https://dohyeon.kr/",
+    "title": "AI로 앱 개발하기 : “편지 앱 어때”에서 앱스토어까지"
+  },
+  "candidate": {
+    "angle": "question",
+    "hook": "편지 앱 어때. AI한테 이렇게 말하면 정말 앱이 될까요?",
+    "title": "이 한마디가\n앱이 될까요?",
+    "rationale": "평범한 말 한마디가 실제 앱으로 변하는 모습을 같은 휴대폰 화면에서 이어 보여 준다. 인용은 원문에 실린 실제 메시지만 쓰고 오타를 고치지 않는다. 원고의 큰따옴표 인용만 화면 말풍선에 쓴다.",
+    "viralScore": 88,
+    "suggestedCaption": "만들고 싶은 앱이 하나쯤 있는데, 기획서부터 쓰려니 막막했던 적 있으세요?\n\n저는 그냥 AI한테 “편지 앱 어때.” 하고 보냈어요. 왜 만들고 싶은지랑 규칙 몇 줄을 더 적었고요. 한 시간 남짓 지나서 첫 아이폰 앱이 나왔어요.\n\n막상 써 보니까 생각이 바뀌더라고요. 자세히 적었던 규칙은 금방 지웠고, 아이콘 하나 정하면서는 “정정”을 보내고 그림까지 찾아다녔어요. 그래도 이틀이 안 돼서 ‘네 생각’이 앱스토어에 나왔어요.\n\n저는 개발자고, 애플 개발자 계정과 서버를 이미 가지고 있었어요. 처음이라면 가입하고 설정하는 시간이 더 걸릴 거예요.\n\n당신이라면 첫 메시지로 뭐라고 보낼 것 같아요? 댓글로 알려 주세요.\n\n자세한 이야기는 dohyeon.kr에 적어 둘게요.\n\n(영상 속 편지는 예시예요. 초기 화면은 그때 캡처를 보고 다시 그렸어요.)",
+    "hashtags": [
+      "#AI로앱만들기",
+      "#앱개발",
+      "#바이브코딩",
+      "#네생각",
+      "#1인개발"
+    ]
+  },
+  "style": {
+    "theme": "aurora-explain",
+    "template": "aurora-explain",
+    "colorScheme": "dark",
+    "subtitles": "burned-in",
+    "safeArea": "shorts-reels",
+    "artDirection": "aurora-explain",
+    "motionLanguage": "finite-semantic",
+    "decorativeLabels": "forbidden"
+  },
+  "phoneApp": "ne-saenggak",
+  "presenterOverlay": null,
+  "scenes": [
+    {
+      "presenter": null,
+      "backgroundVideo": null,
+      "visualStory": {
+        "initial": "빈 휴대폰과 채팅 입력칸",
+        "trigger": "“편지 앱 어때.”를 보낸다",
+        "change": "말풍선이 올라가고 빈 화면이 한 번 반응한다",
+        "invariant": "같은 휴대폰 한 대가 장면이 바뀌어도 유지된다.",
+        "result": "이 말로 정말 앱이 되는지 궁금해진다"
+      },
+      "kind": "hero",
+      "layout": "diagram-centered",
+      "visual": {
+        "type": "none",
+        "motif": null,
+        "query": null,
+        "value": null,
+        "xLabel": null,
+        "yLabel": null
+      },
+      "transition": "none",
+      "transitionOptions": null,
+      "effects": [],
+      "camera": {
+        "motion": "static",
+        "target": "center",
+        "intensity": "subtle",
+        "startProgress": 0,
+        "endProgress": 1
+      },
+      "choreography": [],
+      "beats": [
+        {
+          "text": "편지 앱 어때.",
+          "emphasis": "high",
+          "pauseAfterMs": 120,
+          "delivery": "normal",
+          "visualPriority": "high",
+          "keyword": "편지 앱",
+          "visualCue": null
+        },
+        {
+          "text": "AI한테 이렇게 말하면",
+          "emphasis": "mid",
+          "pauseAfterMs": 120,
+          "delivery": "normal",
+          "visualPriority": "high",
+          "keyword": null,
+          "visualCue": null
+        },
+        {
+          "text": "정말 앱이 될까요?",
+          "emphasis": "high",
+          "pauseAfterMs": 120,
+          "delivery": "normal",
+          "visualPriority": "high",
+          "keyword": "앱",
+          "visualCue": null
+        }
+      ],
+      "headline": "이 한마디가\n앱이 될까요?",
+      "subline": null,
+      "narration": "편지 앱 어때. AI한테 이렇게 말하면 정말 앱이 될까요?",
+      "holdAfterSeconds": 0,
+      "comparisonLeft": null,
+      "comparisonRight": null,
+      "imageQuery": null,
+      "image": null,
+      "phoneStory": {
+        "headline": "이 한마디가\n앱이 될까요?",
+        "clock": "12월 9일 오후 1:41",
+        "clockNote": "첫 메시지",
+        "cues": [
+          {
+            "do": "type",
+            "beat": 0,
+            "atStart": true,
+            "text": "편지 앱 어때.",
+            "prefilled": 3,
+            "seconds": 0.75
+          },
+          {
+            "do": "send",
+            "beat": 1,
+            "offset": 0
+          },
+          {
+            "do": "glow",
+            "beat": 2,
+            "offset": 0
+          }
+        ]
+      }
+    },
+    {
+      "presenter": null,
+      "backgroundVideo": null,
+      "visualStory": {
+        "initial": "빈 화면",
+        "trigger": "이유와 바람을 채팅으로 보낸다",
+        "change": "종이색 바탕, 제목, 문구, 편지 카드가 차례로 생긴다",
+        "invariant": "같은 휴대폰 한 대가 장면이 바뀌어도 유지된다.",
+        "result": "첫 아이폰 앱 화면이 채워진다"
+      },
+      "kind": "statement",
+      "layout": "diagram-centered",
+      "visual": {
+        "type": "none",
+        "motif": null,
+        "query": null,
+        "value": null,
+        "xLabel": null,
+        "yLabel": null
+      },
+      "transition": "none",
+      "transitionOptions": null,
+      "effects": [],
+      "camera": {
+        "motion": "static",
+        "target": "center",
+        "intensity": "subtle",
+        "startProgress": 0,
+        "endProgress": 1
+      },
+      "choreography": [],
+      "beats": [
+        {
+          "text": "정성을 챙기다가",
+          "emphasis": "mid",
+          "pauseAfterMs": 120,
+          "delivery": "normal",
+          "visualPriority": "high",
+          "keyword": null,
+          "visualCue": null
+        },
+        {
+          "text": "편지를 못 쓰게 되면 아쉽잖아.",
+          "emphasis": "high",
+          "pauseAfterMs": 120,
+          "delivery": "normal",
+          "visualPriority": "high",
+          "keyword": "아쉽잖아",
+          "visualCue": null
+        },
+        {
+          "text": "왜 만드는지랑",
+          "emphasis": "mid",
+          "pauseAfterMs": 120,
+          "delivery": "normal",
+          "visualPriority": "high",
+          "keyword": null,
+          "visualCue": null
+        },
+        {
+          "text": "규칙 몇 줄을 더 적었어요.",
+          "emphasis": "high",
+          "pauseAfterMs": 120,
+          "delivery": "normal",
+          "visualPriority": "high",
+          "keyword": "규칙 몇 줄",
+          "visualCue": null
+        },
+        {
+          "text": "한 시간 남짓 지나서",
+          "emphasis": "mid",
+          "pauseAfterMs": 120,
+          "delivery": "normal",
+          "visualPriority": "high",
+          "keyword": null,
+          "visualCue": null
+        },
+        {
+          "text": "첫 아이폰 앱이 나왔어요.",
+          "emphasis": "high",
+          "pauseAfterMs": 120,
+          "delivery": "normal",
+          "visualPriority": "high",
+          "keyword": "첫 아이폰 앱",
+          "visualCue": null
+        }
+      ],
+      "headline": "이 한마디가\n앱이 될까요?",
+      "subline": null,
+      "narration": "정성을 챙기다가 편지를 못 쓰게 되면 아쉽잖아. 왜 만드는지랑 규칙 몇 줄을 더 적었어요. 한 시간 남짓 지나서 첫 아이폰 앱이 나왔어요.",
+      "holdAfterSeconds": 0.45,
+      "comparisonLeft": null,
+      "comparisonRight": null,
+      "imageQuery": null,
+      "image": null,
+      "phoneStory": {
+        "clock": "12월 9일 오후 1:41",
+        "clockNote": "그리고 1분 뒤",
+        "cues": [
+          {
+            "do": "type",
+            "beat": 0,
+            "offset": 0,
+            "text": "정성을 챙기다가 편지를 못쓰게 되면 아쉽잖아",
+            "seconds": 1.5,
+            "lines": 2
+          },
+          {
+            "do": "send",
+            "beat": 0,
+            "offset": 2.0
+          },
+          {
+            "do": "glow",
+            "beat": 0,
+            "offset": 2.2
+          },
+          {
+            "do": "screen",
+            "beat": 0,
+            "offset": 2.3,
+            "name": "app"
+          },
+          {
+            "do": "show",
+            "beat": 0,
+            "offset": 2.45,
+            "parts": [
+              "head",
+              "title"
+            ]
+          },
+          {
+            "do": "type",
+            "beat": 2,
+            "offset": 0.35,
+            "text": "생각날 때마다 쓰는 편지가 키프레이즈.",
+            "seconds": 1.0,
+            "lines": 1,
+            "bubbleLines": 1
+          },
+          {
+            "do": "send",
+            "beat": 2,
+            "offset": 1.7
+          },
+          {
+            "do": "glow",
+            "beat": 2,
+            "offset": 1.9
+          },
+          {
+            "do": "show",
+            "beat": 2,
+            "offset": 2.0,
+            "parts": [
+              "tagline"
+            ]
+          },
+          {
+            "do": "clear-bubbles",
+            "beat": 4,
+            "offset": 0.25
+          },
+          {
+            "do": "show",
+            "beat": 5,
+            "offset": 0,
+            "parts": [
+              "card",
+              "ticket-button",
+              "ticket",
+              "read"
+            ],
+            "stagger": 0.22
+          },
+          {
+            "do": "glow",
+            "beat": 5,
+            "offset": 0.5
+          },
+          {
+            "do": "clock",
+            "beat": 4,
+            "offset": 0,
+            "time": "12월 9일 오후 2:45",
+            "note": "1시간 4분 뒤"
+          }
+        ]
+      }
+    },
+    {
+      "presenter": null,
+      "backgroundVideo": null,
+      "visualStory": {
+        "initial": "첫 앱 화면",
+        "trigger": "완성된 앱으로 편지를 주고받는다",
+        "change": "예시 편지가 오른쪽에서 열린다",
+        "invariant": "같은 휴대폰 한 대가 장면이 바뀌어도 유지된다.",
+        "result": "말로 부탁한 앱이 실제로 작동한다"
+      },
+      "kind": "statement",
+      "layout": "diagram-centered",
+      "visual": {
+        "type": "none",
+        "motif": null,
+        "query": null,
+        "value": null,
+        "xLabel": null,
+        "yLabel": null
+      },
+      "transition": "none",
+      "transitionOptions": null,
+      "effects": [],
+      "camera": {
+        "motion": "static",
+        "target": "center",
+        "intensity": "subtle",
+        "startProgress": 0,
+        "endProgress": 1
+      },
+      "choreography": [],
+      "beats": [
+        {
+          "text": "처음 말한 지 두 시간 만에",
+          "emphasis": "mid",
+          "pauseAfterMs": 120,
+          "delivery": "normal",
+          "visualPriority": "high",
+          "keyword": null,
+          "visualCue": null
+        },
+        {
+          "text": "편지가 진짜로 오갔어요.",
+          "emphasis": "high",
+          "pauseAfterMs": 120,
+          "delivery": "normal",
+          "visualPriority": "high",
+          "keyword": "진짜로",
+          "visualCue": null
+        }
+      ],
+      "headline": "이 한마디가\n앱이 될까요?",
+      "subline": null,
+      "narration": "처음 말한 지 두 시간 만에 편지가 진짜로 오갔어요.",
+      "holdAfterSeconds": 0.7,
+      "comparisonLeft": null,
+      "comparisonRight": null,
+      "imageQuery": null,
+      "image": null,
+      "phoneStory": {
+        "clock": "12월 9일 오후 3:44",
+        "clockNote": "2시간 3분 뒤",
+        "cues": [
+          {
+            "do": "screen",
+            "beat": 0,
+            "offset": 0.5,
+            "name": "letter",
+            "slide": true
+          },
+          {
+            "do": "type",
+            "beat": 0,
+            "offset": 0.3,
+            "text": "편지 주고받기 잘되더라",
+            "seconds": 0.75
+          },
+          {
+            "do": "send",
+            "beat": 1,
+            "offset": 0.1
+          }
+        ]
+      }
+    },
+    {
+      "presenter": null,
+      "backgroundVideo": null,
+      "visualStory": {
+        "initial": "열람권이 있는 첫 앱",
+        "trigger": "열람권은 없애고 우체통 위젯을 만들자고 보낸다",
+        "change": "열람권이 떨어져 나가고 우체통에 편지가 차오른다",
+        "invariant": "같은 휴대폰 한 대가 장면이 바뀌어도 유지된다.",
+        "result": "마음이 바뀌면 앱도 바뀐다"
+      },
+      "kind": "statement",
+      "layout": "diagram-centered",
+      "visual": {
+        "type": "none",
+        "motif": null,
+        "query": null,
+        "value": null,
+        "xLabel": null,
+        "yLabel": null
+      },
+      "transition": "none",
+      "transitionOptions": null,
+      "effects": [],
+      "camera": {
+        "motion": "static",
+        "target": "center",
+        "intensity": "subtle",
+        "startProgress": 0,
+        "endProgress": 1
+      },
+      "choreography": [],
+      "beats": [
+        {
+          "text": "그런데 써 보니까",
+          "emphasis": "mid",
+          "pauseAfterMs": 120,
+          "delivery": "normal",
+          "visualPriority": "high",
+          "keyword": null,
+          "visualCue": null
+        },
+        {
+          "text": "마음이 바뀌더라고요.",
+          "emphasis": "mid",
+          "pauseAfterMs": 120,
+          "delivery": "normal",
+          "visualPriority": "high",
+          "keyword": null,
+          "visualCue": null
+        },
+        {
+          "text": "열람권은 없앨까 싶다고 하니",
+          "emphasis": "high",
+          "pauseAfterMs": 120,
+          "delivery": "normal",
+          "visualPriority": "high",
+          "keyword": "열람권",
+          "visualCue": null
+        },
+        {
+          "text": "화면에서 사라졌고요.",
+          "emphasis": "mid",
+          "pauseAfterMs": 120,
+          "delivery": "normal",
+          "visualPriority": "high",
+          "keyword": null,
+          "visualCue": null
+        },
+        {
+          "text": "편지가 쌓이는 우체통을 부탁했더니",
+          "emphasis": "high",
+          "pauseAfterMs": 120,
+          "delivery": "normal",
+          "visualPriority": "high",
+          "keyword": "우체통",
+          "visualCue": null
+        },
+        {
+          "text": "이렇게 차올라요.",
+          "emphasis": "high",
+          "pauseAfterMs": 120,
+          "delivery": "normal",
+          "visualPriority": "high",
+          "keyword": "차올라요",
+          "visualCue": null
+        }
+      ],
+      "headline": "이 한마디가\n앱이 될까요?",
+      "subline": null,
+      "narration": "그런데 써 보니까 마음이 바뀌더라고요. 열람권은 없앨까 싶다고 하니 화면에서 사라졌고요. 편지가 쌓이는 우체통을 부탁했더니 이렇게 차올라요.",
+      "holdAfterSeconds": 1.5,
+      "comparisonLeft": null,
+      "comparisonRight": null,
+      "imageQuery": null,
+      "image": null,
+      "phoneStory": {
+        "clock": "12월 9일 오후 4:00",
+        "clockNote": "직접 써 본 뒤",
+        "cues": [
+          {
+            "do": "clear-bubbles",
+            "beat": 0,
+            "offset": 0
+          },
+          {
+            "do": "screen",
+            "beat": 0,
+            "offset": 0.05,
+            "name": "app"
+          },
+          {
+            "do": "camera",
+            "beat": 1,
+            "offset": -0.2,
+            "x": -268,
+            "y": -12,
+            "scale": 1.5,
+            "seconds": 0.6
+          },
+          {
+            "do": "type",
+            "beat": 1,
+            "offset": 0.2,
+            "text": "열람권은 없앨가싶어",
+            "seconds": 0.7
+          },
+          {
+            "do": "send",
+            "beat": 2,
+            "offset": 0.35
+          },
+          {
+            "do": "remove",
+            "beat": 3,
+            "offset": -0.35,
+            "parts": [
+              "ticket"
+            ]
+          },
+          {
+            "do": "camera",
+            "beat": 3,
+            "offset": 0.05,
+            "x": 0,
+            "y": 0,
+            "scale": 1,
+            "seconds": 0.45
+          },
+          {
+            "do": "remove",
+            "beat": 3,
+            "offset": 0.4,
+            "parts": [
+              "ticket-button"
+            ]
+          },
+          {
+            "do": "clear-bubbles",
+            "beat": 4,
+            "offset": -0.3
+          },
+          {
+            "do": "type",
+            "beat": 4,
+            "offset": -0.1,
+            "text": "우체통 모양 위젯인데, OS들의 휴지통처럼, 편지가 있으면 양에 따라서 이미지가 바뀌는거야",
+            "seconds": 1.2,
+            "lines": 3,
+            "bubbleLines": 2
+          },
+          {
+            "do": "hide",
+            "beat": 4,
+            "offset": 0,
+            "parts": [
+              "card"
+            ]
+          },
+          {
+            "do": "show",
+            "beat": 4,
+            "offset": 0.15,
+            "parts": [
+              "mailbox"
+            ]
+          },
+          {
+            "do": "send",
+            "beat": 4,
+            "offset": 1.75
+          },
+          {
+            "do": "glow",
+            "beat": 5,
+            "offset": -0.15
+          },
+          {
+            "do": "camera",
+            "beat": 5,
+            "offset": -0.1,
+            "x": 8,
+            "y": -150,
+            "scale": 1.86,
+            "seconds": 0
+          },
+          {
+            "do": "screen",
+            "beat": 5,
+            "offset": -0.1,
+            "name": "home"
+          },
+          {
+            "do": "level",
+            "beat": 5,
+            "offset": 0.45,
+            "value": 1,
+            "scale": 1.86
+          },
+          {
+            "do": "level",
+            "beat": 5,
+            "offset": 0.95,
+            "value": 2,
+            "scale": 1.86
+          },
+          {
+            "do": "level",
+            "beat": 5,
+            "offset": 1.45,
+            "value": 3,
+            "scale": 1.86
+          }
+        ]
+      }
+    },
+    {
+      "presenter": null,
+      "backgroundVideo": null,
+      "visualStory": {
+        "initial": "처음에 만들어진 파란 봉투 아이콘",
+        "trigger": "서툰 말을 여러 번 고쳐 보낸다",
+        "change": "말풍선이 쌓이고 아이콘이 네 번 모습을 바꾼다",
+        "invariant": "같은 휴대폰 한 대가 장면이 바뀌어도 유지된다.",
+        "result": "실제 앱 아이콘이 정해진다"
+      },
+      "kind": "statement",
+      "layout": "diagram-centered",
+      "visual": {
+        "type": "none",
+        "motif": null,
+        "query": null,
+        "value": null,
+        "xLabel": null,
+        "yLabel": null
+      },
+      "transition": "none",
+      "transitionOptions": null,
+      "effects": [],
+      "camera": {
+        "motion": "static",
+        "target": "center",
+        "intensity": "subtle",
+        "startProgress": 0,
+        "endProgress": 1
+      },
+      "choreography": [],
+      "beats": [
+        {
+          "text": "저도 말이 늘 깔끔하진 않았어요.",
+          "emphasis": "mid",
+          "pauseAfterMs": 120,
+          "delivery": "normal",
+          "visualPriority": "high",
+          "keyword": null,
+          "visualCue": null
+        },
+        {
+          "text": "우체통 더하기 깃털. 정정.",
+          "emphasis": "high",
+          "pauseAfterMs": 120,
+          "delivery": "normal",
+          "visualPriority": "high",
+          "keyword": "정정",
+          "visualCue": null
+        },
+        {
+          "text": "그리고 심플하게 해줘, 우체통.",
+          "emphasis": "high",
+          "pauseAfterMs": 120,
+          "delivery": "normal",
+          "visualPriority": "high",
+          "keyword": "심플하게",
+          "visualCue": null
+        },
+        {
+          "text": "그림까지 찾아 붙이고 나서야",
+          "emphasis": "mid",
+          "pauseAfterMs": 120,
+          "delivery": "normal",
+          "visualPriority": "high",
+          "keyword": null,
+          "visualCue": null
+        },
+        {
+          "text": "이 아이콘이 됐어요.",
+          "emphasis": "high",
+          "pauseAfterMs": 120,
+          "delivery": "normal",
+          "visualPriority": "high",
+          "keyword": "아이콘",
+          "visualCue": null
+        }
+      ],
+      "headline": "이 한마디가\n앱이 될까요?",
+      "subline": null,
+      "narration": "저도 말이 늘 깔끔하진 않았어요. 우체통 더하기 깃털. 정정. 그리고 심플하게 해줘, 우체통. 그림까지 찾아 붙이고 나서야 이 아이콘이 됐어요.",
+      "holdAfterSeconds": 0.9,
+      "comparisonLeft": null,
+      "comparisonRight": null,
+      "imageQuery": null,
+      "image": null,
+      "phoneStory": {
+        "clock": "12월 9일 오후 4:05",
+        "clockNote": "아이콘 하나 정하기",
+        "cues": [
+          {
+            "do": "clear-bubbles",
+            "beat": 0,
+            "offset": 0
+          },
+          {
+            "do": "camera",
+            "beat": 0,
+            "offset": 0.1,
+            "x": 0,
+            "y": 0,
+            "scale": 1,
+            "seconds": 0
+          },
+          {
+            "do": "screen",
+            "beat": 0,
+            "offset": 0.1,
+            "name": "icon"
+          },
+          {
+            "do": "type",
+            "beat": 0,
+            "offset": 0.9,
+            "text": "우체통 + 깃털",
+            "seconds": 0.5
+          },
+          {
+            "do": "send",
+            "beat": 1,
+            "offset": 0
+          },
+          {
+            "do": "type",
+            "beat": 1,
+            "offset": 0.35,
+            "text": "정정, 우체통 모양 스큐어모피즘 느낌",
+            "seconds": 0.8,
+            "lines": 2,
+            "bubbleLines": 1
+          },
+          {
+            "do": "send",
+            "beat": 1,
+            "offset": 1.5,
+            "stack": true
+          },
+          {
+            "do": "type",
+            "beat": 2,
+            "offset": 0.1,
+            "text": "그리고 심플하게 해줘 우체통...",
+            "seconds": 0.9
+          },
+          {
+            "do": "send",
+            "beat": 2,
+            "offset": 1.4,
+            "stack": true
+          },
+          {
+            "do": "clear-bubbles",
+            "beat": 3,
+            "offset": 0.1
+          },
+          {
+            "do": "icon",
+            "beat": 3,
+            "offset": 0.35,
+            "value": 2
+          },
+          {
+            "do": "icon",
+            "beat": 3,
+            "offset": 0.95,
+            "value": 3
+          },
+          {
+            "do": "icon",
+            "beat": 4,
+            "offset": 0.05,
+            "value": 4
+          },
+          {
+            "do": "glow",
+            "beat": 4,
+            "offset": 0.1
+          }
+        ]
+      }
+    },
+    {
+      "presenter": null,
+      "backgroundVideo": null,
+      "visualStory": {
+        "initial": "완성된 아이콘",
+        "trigger": "출시 소식을 채팅으로 알린다",
+        "change": "첫 메시지와 완성된 앱이 나란히 놓인다",
+        "invariant": "같은 휴대폰 한 대가 장면이 바뀌어도 유지된다.",
+        "result": "한마디가 이틀이 안 돼 앱스토어의 앱이 됐다"
+      },
+      "kind": "statement",
+      "layout": "diagram-centered",
+      "visual": {
+        "type": "none",
+        "motif": null,
+        "query": null,
+        "value": null,
+        "xLabel": null,
+        "yLabel": null
+      },
+      "transition": "none",
+      "transitionOptions": null,
+      "effects": [],
+      "camera": {
+        "motion": "static",
+        "target": "center",
+        "intensity": "subtle",
+        "startProgress": 0,
+        "endProgress": 1
+      },
+      "choreography": [],
+      "beats": [
+        {
+          "text": "그렇게 이틀이 안 돼서",
+          "emphasis": "mid",
+          "pauseAfterMs": 120,
+          "delivery": "normal",
+          "visualPriority": "high",
+          "keyword": null,
+          "visualCue": null
+        },
+        {
+          "text": "앱스토어에 나왔어요.",
+          "emphasis": "high",
+          "pauseAfterMs": 120,
+          "delivery": "normal",
+          "visualPriority": "high",
+          "keyword": "앱스토어",
+          "visualCue": null
+        }
+      ],
+      "headline": "이틀이 안 돼\n앱스토어에 나왔어요",
+      "subline": null,
+      "narration": "그렇게 이틀이 안 돼서 앱스토어에 나왔어요.",
+      "holdAfterSeconds": 1.2,
+      "comparisonLeft": null,
+      "comparisonRight": null,
+      "imageQuery": null,
+      "image": null,
+      "phoneStory": {
+        "headline": "이틀이 안 돼\n앱스토어에 나왔어요",
+        "clock": "",
+        "cues": [
+          {
+            "do": "screen",
+            "beat": 0,
+            "offset": 0,
+            "name": "final"
+          },
+          {
+            "do": "phone",
+            "beat": 0,
+            "offset": 0,
+            "x": 355,
+            "y": 40,
+            "scale": 0.68,
+            "seconds": 0.6
+          },
+          {
+            "do": "finale",
+            "beat": 0,
+            "offset": 0.35,
+            "rows": [
+              {
+                "time": "12월 9일 오후 1:41",
+                "text": "편지 앱 어때."
+              },
+              {
+                "time": "12월 11일 오전 10:13",
+                "text": "네 생각 출시됐어",
+                "icon": 4
+              }
+            ],
+            "stagger": 0.95
+          }
+        ]
+      }
+    },
+    {
+      "presenter": null,
+      "backgroundVideo": null,
+      "visualStory": {
+        "initial": "첫 메시지와 완성된 앱",
+        "trigger": "화면이 다시 비워진다",
+        "change": "빈 휴대폰과 깜빡이는 입력칸만 남는다",
+        "invariant": "같은 휴대폰 한 대가 장면이 바뀌어도 유지된다.",
+        "result": "보는 사람이 자기 첫 메시지를 떠올린다"
+      },
+      "kind": "statement",
+      "layout": "diagram-centered",
+      "visual": {
+        "type": "none",
+        "motif": null,
+        "query": null,
+        "value": null,
+        "xLabel": null,
+        "yLabel": null
+      },
+      "transition": "none",
+      "transitionOptions": null,
+      "effects": [],
+      "camera": {
+        "motion": "static",
+        "target": "center",
+        "intensity": "subtle",
+        "startProgress": 0,
+        "endProgress": 1
+      },
+      "choreography": [],
+      "beats": [
+        {
+          "text": "당신이라면",
+          "emphasis": "mid",
+          "pauseAfterMs": 120,
+          "delivery": "normal",
+          "visualPriority": "high",
+          "keyword": null,
+          "visualCue": null
+        },
+        {
+          "text": "첫 메시지로 뭐라고 보낼까요?",
+          "emphasis": "high",
+          "pauseAfterMs": 120,
+          "delivery": "normal",
+          "visualPriority": "high",
+          "keyword": "첫 메시지",
+          "visualCue": null
+        }
+      ],
+      "headline": "당신이라면\n뭐라고 보낼까요?",
+      "subline": null,
+      "narration": "당신이라면 첫 메시지로 뭐라고 보낼까요?",
+      "holdAfterSeconds": 2.6,
+      "comparisonLeft": null,
+      "comparisonRight": null,
+      "imageQuery": null,
+      "image": null,
+      "phoneStory": {
+        "headline": "당신이라면\n뭐라고 보낼까요?",
+        "cues": [
+          {
+            "do": "finale-out",
+            "beat": 0,
+            "offset": 0
+          },
+          {
+            "do": "blank",
+            "beat": 0,
+            "offset": 0
+          },
+          {
+            "do": "phone",
+            "beat": 0,
+            "offset": 0.05,
+            "x": 0,
+            "y": 0,
+            "scale": 1,
+            "seconds": 0.6
+          },
+          {
+            "do": "idle",
+            "beat": 0,
+            "offset": 0.5
+          }
+        ]
+      }
+    }
+  ]
+}

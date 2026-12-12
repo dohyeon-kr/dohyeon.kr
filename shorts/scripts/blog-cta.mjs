@@ -1,5 +1,5 @@
 export const BLOG_CTA_ID = 'blog-cta-v1';
-export const BLOG_URL = 'blog.dohyeon.kr';
+export const BLOG_URL = 'dohyeon.kr';
 
 export function createBlogCta() {
   const texts = ['더 자세한 이야기는', '블로그에서 보실 수 있습니다.'];
