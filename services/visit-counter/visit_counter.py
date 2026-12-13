@@ -7,6 +7,7 @@ import json
 import math
 import base64
 import subprocess
+import sys
 import tempfile
 from urllib.request import Request, urlopen
 from urllib.error import HTTPError
@@ -651,7 +652,7 @@ class GoogleReports:
                 ttl = 300
             except HTTPError as error:
                 messages = {401: "Google 인증이 만료되었습니다. 서버 인증 설정을 확인해 주세요.",
-                            403: "Google API 사용 설정과 속성 읽기 권한을 확인해 주세요.",
+                            403: self._forbidden_message(provider, error),
                             429: "Google 조회 한도에 도달했습니다. 잠시 후 다시 시도해 주세요."}
                 result = {"status": "error", "message": messages.get(error.code, "Google 통계를 불러오지 못했습니다. 잠시 후 다시 시도해 주세요.")}
                 ttl = 30
@@ -668,6 +669,26 @@ class GoogleReports:
                 cache.pop(next(iter(cache)))
             cache[(start, end)] = (time.monotonic() + ttl, result)
             return result
+
+    @staticmethod
+    def _forbidden_message(provider, error):
+        """Map Google's 403 reason to the setting the owner must change, without echoing Google's text."""
+        try:
+            body = json.loads(error.read() or b"{}").get("error", {})
+        except (OSError, ValueError, AttributeError):
+            body = {}
+        if not isinstance(body, dict):
+            body = {}
+        reasons = {item.get("reason") for key in ("errors", "details")
+                   for item in body.get(key) or [] if isinstance(item, dict)}
+        product = "Search Console" if provider == "searchConsole" else "GA4"
+        print(f"google-reports: {provider} HTTP 403 reasons={sorted(r for r in reasons if isinstance(r, str))}",
+              file=sys.stderr, flush=True)
+        if reasons & {"SERVICE_DISABLED", "accessNotConfigured"}:
+            return f"Google Cloud에서 {product} API가 사용 중지되어 있습니다. API를 사용 설정해 주세요."
+        if "sufficient permission" in str(body.get("message", "")) or reasons & {"forbidden", "insufficientPermissions"}:
+            return f"서비스 계정이 이 {product} 속성을 볼 수 없습니다. 속성 사용자에 서비스 계정을 추가해 주세요."
+        return "Google API 사용 설정과 속성 읽기 권한을 확인해 주세요."
 
     def _ga4(self, start, end, config):
         property_id = str(config["ga4PropertyId"])
