@@ -150,8 +150,13 @@ Server setup (not part of theme assets or Git):
 - Install its JSON credential at `/etc/dlog/google-service-account.json`, mode 0600,
   readable only by the service user. Never commit or print its contents.
 - Create `/etc/dlog/google-reports.json` with `ga4PropertyId` (numeric string),
-  `searchConsoleSite` (exact API site ID such as `sc-domain:blog.dohyeon.kr`), and
+  `searchConsoleSite` (exact API site ID such as `sc-domain:dohyeon.kr`; it must
+  cover the canonical apex host and list the service account as a property user), and
   optionally `credentials` (absolute key path; defaults to the path above).
+  `searchConsoleSite` is read on each report, so changing it needs no restart.
+- A Search Console 403 is reported by cause: a disabled API, or a service account
+  that is not a user of the configured property. The service log records only the
+  HTTP status and Google's reason codes.
 - The existing Python service uses standard-library HTTPS and `/usr/bin/openssl`
   for RS256 signing; no new Python dependency or privileged deployment step is needed.
 - Tokens stay in server memory and are refreshed before expiry. Successful reports

@@ -77,6 +77,26 @@ class GoogleReportsTest(unittest.TestCase):
         with patch.object(self.reports, '_post', return_value={}):
             self.assertEqual(self.reports.report('searchConsole', '2026-01-01', '2026-01-02')['status'], 'connected')
 
+    def test_forbidden_reasons_name_the_missing_google_setting(self):
+        from io import BytesIO
+        def forbidden(body):
+            return HTTPError('secret-url', 403, 'Forbidden', None, BytesIO(json.dumps(body).encode()))
+        site = {'error': {'code': 403, 'status': 'PERMISSION_DENIED', 'message': "User does not have sufficient permission for site 'sc-domain:example.com'.",
+                          'errors': [{'reason': 'forbidden', 'message': 'private-detail'}]}}
+        disabled = {'error': {'code': 403, 'status': 'PERMISSION_DENIED', 'message': 'private-detail',
+                              'details': [{'@type': 'type.googleapis.com/google.rpc.ErrorInfo', 'reason': 'SERVICE_DISABLED'}]}}
+        legacy_disabled = {'error': {'code': 403, 'errors': [{'reason': 'accessNotConfigured', 'message': 'private-detail'}]}}
+        cases = [('searchConsole', site, 'Search Console 속성'), ('ga4', site, 'GA4 속성'),
+                 ('searchConsole', disabled, 'API가 사용 중지'), ('ga4', legacy_disabled, 'API가 사용 중지'),
+                 ('searchConsole', {}, 'Google API 사용 설정과 속성 읽기 권한')]
+        for index, (provider, body, expected) in enumerate(cases):
+            with self.subTest(provider=provider, expected=expected), patch.object(self.reports, '_post', side_effect=forbidden(body)):
+                data = self.reports.report(provider, '2026-01-01', f'2026-01-{index + 2:02d}')
+                self.assertEqual(data['status'], 'error')
+                self.assertIn(expected, data['message'])
+                self.assertNotIn('private-detail', json.dumps(data))
+                self.assertNotIn('example.com', json.dumps(data))
+
     def test_missing_configuration_does_not_expose_path(self):
         self.config.unlink()
         data = self.reports.report('ga4', '2026-01-01', '2026-01-02')
