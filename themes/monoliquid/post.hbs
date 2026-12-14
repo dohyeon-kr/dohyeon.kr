@@ -73,8 +73,9 @@
                     <strong data-engagement-shares>—</strong>
                 </button>
                 <span class="post-engagement__status" data-share-status aria-live="polite"></span>
-                <p class="post-engagement__studio"><a href="https://studio.dohyeon.kr/?utm_source=dohyeon-blog&amp;utm_medium=footer&amp;utm_content=post-end" target="_blank" rel="noopener">이런 웹사이트 만들고 싶다면?</a></p>
             </section>
+
+            {{> "studio-banner" medium="post-end-banner" class="studio-banner--post-end"}}
 
             {{#if primary_tag}}
                 {{#get "posts" filter="primary_tag:{{primary_tag.slug}}+id:-{{id}}" limit="3" include="tags"}}

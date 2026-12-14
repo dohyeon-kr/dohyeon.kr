@@ -31,6 +31,7 @@
 
             {{#foreach posts}}
                 {{> "post-card"}}
+                {{#has number="nth:6"}}{{#unless @last}}{{> "studio-banner" medium="feed-banner"}}{{/unless}}{{/has}}
             {{/foreach}}
         </div>
     </section>
