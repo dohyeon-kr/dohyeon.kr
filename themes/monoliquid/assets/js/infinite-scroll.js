@@ -73,7 +73,7 @@
           'text/html'
         );
         var cards = documentFromNextPage.querySelectorAll(
-          '.post-grid article.post-card'
+          '.post-grid > .post-card'
         );
         var followingLink = documentFromNextPage.querySelector(
           '.pagination .older-posts'
