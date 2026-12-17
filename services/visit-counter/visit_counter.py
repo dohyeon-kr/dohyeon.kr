@@ -33,6 +33,37 @@ from zoneinfo import ZoneInfo
 
 KST = ZoneInfo("Asia/Seoul")
 
+# Search engines, link previews, AI crawlers and automated browsers, told apart by User-Agent. Some run
+# the page's scripts, so without this every page they crawl counts as a visit. Their requests get the
+# usual answer but only a per-day count per reason (bot_visits). In-app browsers (KAKAOTALK, Instagram,
+# NAVER(inapp, FBAN/FBAV ...) are people and match none of these.
+# Same list as dohyeon-kr/metrics api/src/bots.js; change them together.
+BOT_RULES = (
+    ("meta", re.compile(r"meta-webindexer|meta-externalagent|meta-externalfetcher|meta-externalads|agent\.meta\.ai|facebookexternalhit|facebookcatalog|facebot", re.I)),
+    ("google", re.compile(r"googlebot|google-inspectiontool|googleother|google-extended|adsbot-google|mediapartners-google|apis-google|feedfetcher-google|google-read-aloud|storebot-google|google-pagerenderer|google-site-verification|google-safety|google-adwords|google-structured-data|googleproducer", re.I)),
+    ("bing", re.compile(r"bingbot|bingpreview|msnbot|adidxbot", re.I)),
+    ("naver", re.compile(r"\byeti\b|ads-naver", re.I)),
+    ("daum", re.compile(r"\bdaumoa\b|\bdaum/\d", re.I)),
+    ("ai", re.compile(r"gptbot|chatgpt-user|oai-searchbot|claudebot|claude-user|claude-searchbot|anthropic-ai|perplexitybot|perplexity-user|bytespider|ccbot|amazonbot|cohere-ai|diffbot|youbot|mistralai-user|duckassistbot|ai2bot|timpibot|imagesiftbot", re.I)),
+    ("search", re.compile(r"applebot|yandex(bot|images|metrika|mobilebot)|baiduspider|duckduckbot|duckduckgo-favicons|sogou|seznambot|petalbot|qwantify|mojeekbot|coccocbot", re.I)),
+    ("preview", re.compile(r"twitterbot|slackbot|slack-imgproxy|discordbot|telegrambot|linkedinbot|pinterestbot|skypeuripreview|redditbot|embedly|iframely|kakaotalk-scrap|kakaostory-og-reader|whatsapp/|bluesky cardyb|mastodon/|vkshare|tumblr/|snapchat/|viber/|line-poker|zoombot", re.I)),
+    ("seo", re.compile(r"ahrefs|semrush|mj12bot|dotbot|blexbot|serpstat|dataforseo|screaming frog|sitebulb|seokicks|barkrowler|megaindex|linkdex", re.I)),
+    ("monitor", re.compile(r"uptimerobot|pingdom|statuscake|site24x7|gtmetrix|chrome-lighthouse|lighthouse|pagespeed|\bptst\b|datadog|checkly|newrelicpinger|better ?uptime|freshping|hetrixtools|gatus", re.I)),
+    ("scanner", re.compile(r"censysinspect|zgrab|l9scan|leakix|netcraft|paloaltonetworks|expanse|img2dataset|pimeyes|check-host|globalping|validator\.nu|(?<![a-z])scanner(?![a-z])", re.I)),
+    ("headless", re.compile(r"headlesschrome|phantomjs|puppeteer|playwright|selenium|webdriver|prerender|splash\b|\bslimerjs", re.I)),
+    ("other", re.compile(r"(?:bot|crawl|crawler|crawling|spider|scraper)(?![a-z])", re.I)),
+)
+
+
+def bot_reason(user_agent: object) -> str | None:
+    if not isinstance(user_agent, str) or not user_agent:
+        return None
+    text = re.sub(r"\bcubot\b", "phone", user_agent[:512], flags=re.I)  # a phone maker
+    for reason, pattern in BOT_RULES:
+        if pattern.search(text):
+            return reason
+    return None
+
 
 class VisitStore:
     def __init__(self, database_path: Path) -> None:
@@ -71,6 +102,10 @@ class VisitStore:
                     slug TEXT PRIMARY KEY,
                     total INTEGER NOT NULL CHECK (total >= 0),
                     updated_at TEXT NOT NULL
+                );
+                CREATE TABLE IF NOT EXISTS bot_visits (
+                    day TEXT NOT NULL, reason TEXT NOT NULL, total INTEGER NOT NULL,
+                    PRIMARY KEY (day, reason)
                 );
                 CREATE TABLE IF NOT EXISTS stats_post_daily (
                     day TEXT NOT NULL, slug TEXT NOT NULL, total INTEGER NOT NULL,
@@ -140,6 +175,15 @@ class VisitStore:
             "today": int(today_row[0]) if today_row else 0,
             "total": int(total_row[0]) if total_row else 0,
         }
+
+    def count_bot(self, reason: str, now: datetime | None = None) -> None:
+        """Counts a visit or post view a bot asked for, instead of counting it as a visit."""
+        with self._connect() as connection:
+            connection.execute(
+                "INSERT INTO bot_visits VALUES (?, ?, 1) "
+                "ON CONFLICT(day, reason) DO UPDATE SET total = total + 1",
+                (self._day(now), reason),
+            )
 
     def increment(self, now: datetime | None = None) -> dict[str, int]:
         current = now or datetime.now(KST)
@@ -1053,6 +1097,11 @@ class VisitHandler(BaseHTTPRequestHandler):
             return
         if content_length:
             self.rfile.read(content_length)
+        bot = bot_reason(self.headers.get("User-Agent"))
+        if bot is not None:
+            self.server.store.count_bot(bot)
+            self._send_json(200, self.server.store.get_post(post_slug) if post_slug is not None else self.server.store.get())
+            return
         if post_slug is not None:
             self._send_json(200, self.server.store.increment_post(post_slug))
         else:
