@@ -61,6 +61,10 @@ when local storage is available. The service binds only to loopback and runs as
 the unprivileged `dohyeon` account with systemd filesystem and capability
 restrictions. Per-post totals use the compatible
 `GET`/`POST /api/visit/post/:slug` endpoint and the same browser-side interval.
+Requests whose User-Agent is a search engine, link preview, AI crawler or
+automated browser (`BOT_RULES`, the same list as dohyeon-kr/metrics) get the
+usual answer without counting; only a per-day total per reason is kept in
+`bot_visits`. In-app browsers such as KakaoTalk, Instagram and NAVER still count.
 
 The same loopback service provides login-free, plain-text comments at
 `GET`/`POST /api/comments/:slug` and owner deletion at
