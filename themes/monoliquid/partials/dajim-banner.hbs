@@ -1,0 +1,17 @@
+{{!-- '나에게 보내는 다짐' card, shown in front of the studio banner until 2027-02-01 00:00 KST.
+      From then on the inline script in default.hbs sets html[data-ad-dajim=off] and screen.css
+      hides this card and shows the studio banner kept right after it (.studio-banner--after-dajim). --}}
+<aside class="post-card dajim-banner{{#if class}} {{class}}{{/if}}" aria-label="광고">
+    <div class="post-card__titlebar studio-banner__titlebar">
+        <span class="studio-banner__label">광고</span>
+        <span class="studio-banner__brand">나에게 보내는 다짐</span>
+    </div>
+
+    <a class="post-card__body dajim-banner__body" href="https://dajim.dohyeon.kr/?from=dohyeon-blog" target="_blank" rel="noopener sponsored">
+        <span class="dajim-banner__copy">
+            <span class="dajim-banner__msg">나에게 한 마디 남기면, 1년 뒤 메일로 보내 드려요.</span>
+            <b class="dajim-banner__action">써 보기</b>
+        </span>
+        <img class="dajim-banner__art" src="{{asset "images/dajim/mailbox.webp"}}" alt="" loading="lazy" width="500" height="410">
+    </a>
+</aside>
