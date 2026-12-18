@@ -928,6 +928,106 @@ iframe[src*="announcement-bar"] {
   margin-top: 12px;
 }
 
+/* '나에게 보내는 다짐' card (partials/dajim-banner.hbs), in front of the studio banner until 2027-02-01 KST. */
+@font-face {
+  font-family: "Dajim Myeongjo";
+  font-weight: 700;
+  font-display: swap;
+  src: url("../fonts/nanum-myeongjo-dajim-700.woff2") format("woff2"); /* Nanum Myeongjo Bold (SIL OFL), card sentence only */
+}
+
+.studio-banner--after-dajim,
+html[data-ad-dajim="off"] .dajim-banner {
+  display: none;
+}
+
+html[data-ad-dajim="off"] .studio-banner--after-dajim {
+  display: block;
+}
+
+.dajim-banner .dajim-banner__body {
+  position: relative;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  min-height: 132px;
+  overflow: hidden;
+  background: #f8efe2;
+  color: #191814;
+  text-decoration: none;
+  isolation: isolate;
+}
+
+.dajim-banner__copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  max-width: calc(100% - 150px);
+}
+
+.dajim-banner__msg {
+  font-family: "Dajim Myeongjo", "Nanum Myeongjo", "NanumMyeongjo", "AppleMyungjo", serif;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.5;
+  word-break: keep-all;
+}
+
+.dajim-banner__action {
+  display: inline-block;
+  padding: 7px 16px;
+  border-radius: 4px;
+  background: #191814;
+  color: #f8f5ec;
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.dajim-banner__body:hover .dajim-banner__action {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.dajim-banner__body:focus-visible {
+  outline: 2px solid var(--color-ink);
+  outline-offset: -4px;
+}
+
+.dajim-banner__art {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  z-index: -1;
+  width: auto;
+  height: 100%;
+  max-height: 180px;
+  aspect-ratio: 500 / 410;
+  -webkit-mask: linear-gradient(90deg, #0000, #000 28%);
+  mask: linear-gradient(90deg, #0000, #000 28%);
+}
+
+@media (max-width: 560px) {
+  .dajim-banner .dajim-banner__body {
+    min-height: 120px;
+  }
+
+  .dajim-banner__copy {
+    gap: 10px;
+    max-width: calc(100% - 96px);
+  }
+
+  .dajim-banner__msg {
+    font-size: 16px;
+  }
+
+  .dajim-banner__art {
+    height: 112px;
+  }
+}
+
 .new-sticker {
   position: absolute;
   top: 10px;

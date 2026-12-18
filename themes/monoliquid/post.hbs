@@ -75,7 +75,8 @@
                 <span class="post-engagement__status" data-share-status aria-live="polite"></span>
             </section>
 
-            {{> "studio-banner" medium="post-end-banner" class="studio-banner--post-end"}}
+            {{> "dajim-banner" class="studio-banner--post-end"}}
+            {{> "studio-banner" medium="post-end-banner" class="studio-banner--post-end studio-banner--after-dajim"}}
 
             {{#if primary_tag}}
                 {{#get "posts" filter="primary_tag:{{primary_tag.slug}}+id:-{{id}}" limit="3" include="tags"}}

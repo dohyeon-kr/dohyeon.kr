@@ -6,6 +6,8 @@
     <meta name="theme-color" content="#000000">
     <title>{{meta_title}}</title>
     <link rel="stylesheet" href="{{asset "css/screen.css"}}">
+    {{!-- The '나에게 보내는 다짐' ad card ends here; screen.css then shows the studio banner again. --}}
+    <script>if(Date.now()>=Date.parse('2027-02-01T00:00:00+09:00'))document.documentElement.dataset.adDajim='off';</script>
     {{#is "post"}}
         {{#post}}
             {{#unless feature_image}}
