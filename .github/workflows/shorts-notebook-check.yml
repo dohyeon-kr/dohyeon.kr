@@ -28,7 +28,7 @@ jobs:
         run: node shorts/scripts/verify-notebook-render.mjs --video
       - name: Check collaboration typography, diagrams and persistent presenter
         run: node shorts/scripts/verify-collaboration-layout.mjs --photos
-      - uses: actions/upload-artifact@65c4c4a1ddee5b72f698fdd19549f0f0fb45cf08 # v4
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v4
         if: always()
         with:
           name: notebook-template-preview

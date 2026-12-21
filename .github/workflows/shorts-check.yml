@@ -148,7 +148,7 @@ jobs:
             done
           done
           npx remotion render src/index.tsx PresenterRigPreview "${RUNNER_TEMP}/presenter-rig/presenter-rig.mp4" --concurrency=2
-      - uses: actions/upload-artifact@65c4c4a1ddee5b72f698fdd19549f0f0fb45cf08 # v4
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v4
         with:
           name: presenter-rig-${{ github.run_id }}
           path: ${{ runner.temp }}/presenter-rig/*
@@ -176,7 +176,7 @@ jobs:
             npx remotion still src/index.tsx BlogCtaTransitionPreview "${RUNNER_TEMP}/blog-cta/transition-${frame}.png" --public-dir=public --frame="$frame"
           done
           npx remotion render src/index.tsx BlogCtaTransitionPreview "${RUNNER_TEMP}/blog-cta/transition.mp4" --public-dir=public --concurrency=2
-      - uses: actions/upload-artifact@65c4c4a1ddee5b72f698fdd19549f0f0fb45cf08 # v4
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v4
         with:
           name: blog-cta-preview-${{ github.run_id }}
           path: ${{ runner.temp }}/blog-cta/*
@@ -242,7 +242,7 @@ jobs:
 
       - name: Upload template preview frames
         if: ${{ always() }}
-        uses: actions/upload-artifact@65c4c4a1ddee5b72f698fdd19549f0f0fb45cf08 # v4
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v4
         with:
           name: shorts-template-preview-${{ github.run_id }}
           path: |
@@ -308,7 +308,7 @@ jobs:
           done < "${LIST_FILE}"
       - name: Upload candidate review
         if: ${{ always() && steps.candidates.outputs.count != '' && steps.candidates.outputs.count != '0' }}
-        uses: actions/upload-artifact@65c4c4a1ddee5b72f698fdd19549f0f0fb45cf08 # v4
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v4
         with:
           name: shorts-candidate-review-${{ github.run_id }}
           path: |
