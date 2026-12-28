@@ -3,18 +3,10 @@
         <li class="nav-{{slug}}{{#if current}} nav-current{{/if}}">
             <a href="{{url absolute="true"}}">
                 {{label}}
-                {{#match url "https://portfolio.dohyeon.kr/"}}
+                {{#match url "~" ".dohyeon.kr"}}
                     {{> "nav-external-icon"}}
                 {{/match}}
             </a>
         </li>
-        {{#match url "https://portfolio.dohyeon.kr/"}}
-            <li class="nav-judopia">
-                <a href="https://judopia.dohyeon.kr/">
-                    Judopia
-                    {{> "nav-external-icon"}}
-                </a>
-            </li>
-        {{/match}}
     {{/foreach}}
 </ul>

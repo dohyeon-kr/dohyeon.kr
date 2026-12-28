@@ -1,0 +1,27 @@
+{{!< default}}
+
+{{!-- Template of the Ghost page with the slug "posts": every post, one line each. --}}
+<main id="main-content" class="site-main">
+    <section class="archive-header">
+        {{#post}}
+            <h1>{{title}}</h1>
+            {{#if custom_excerpt}}
+                <p>{{custom_excerpt}}</p>
+            {{/if}}
+        {{/post}}
+    </section>
+
+    <ul class="post-list">
+        {{#get "posts" limit="all" include="tags" order="published_at desc"}}
+            {{#foreach posts}}
+                <li>
+                    <a href="{{url}}">{{title}}</a>
+                    <p>
+                        <time datetime="{{date format="YYYY-MM-DD"}}">{{date format="YYYY.MM.DD"}}</time>
+                        {{#primary_tag}}<span>{{name}}</span>{{/primary_tag}}
+                    </p>
+                </li>
+            {{/foreach}}
+        {{/get}}
+    </ul>
+</main>

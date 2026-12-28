@@ -1,0 +1,6 @@
+{{!--
+    Call with meta_title=<text>. Ghost's meta_title helper trims that value, and a line
+    break left inside it would break the JSON, so such a description is left out.
+--}}
+{{#match (meta_title) "~" "
+"}}{{else}}"description": "{{meta_title}}",{{/match}}
