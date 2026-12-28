@@ -19,7 +19,9 @@
         {{/post}}
     {{/is}}
     {{> "seo-fallback"}}
-    {{ghost_head}}
+    {{!-- Ghost names an Organization "DLOG" as publisher; the partial names the owner instead. --}}
+    {{ghost_head exclude="schema"}}
+    {{> "structured-data"}}
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-ZNSZPTYQM8"></script>
     <script>
         window.dataLayer = window.dataLayer || [];

@@ -197,18 +197,6 @@ button:focus-visible {
   transform: translateY(0);
 }
 
-.visually-hidden {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  margin: -1px;
-  padding: 0;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
-  border: 0;
-}
-
 .site-shell {
   display: flex;
   flex-direction: column;
@@ -560,6 +548,82 @@ iframe[src*="announcement-bar"] {
   line-height: 0.98;
   text-transform: uppercase;
   text-wrap: balance;
+}
+
+.home-intro {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+  border: 1px solid var(--color-frame);
+  background: var(--color-canvas);
+}
+
+.home-intro h1 {
+  margin: 0;
+  padding: 10px 12px;
+  color: var(--color-ink);
+  font-size: 16px;
+  font-weight: 900;
+  line-height: 1.3;
+  text-wrap: balance;
+}
+
+.home-intro a {
+  flex: 0 0 auto;
+  padding: 12px;
+  color: var(--color-ink);
+  font-size: 12px;
+  font-weight: 900;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.post-list {
+  margin: 12px 0 0;
+  padding: 0;
+  border: 1px solid var(--color-frame);
+  background: var(--color-canvas);
+  list-style: none;
+}
+
+.post-list li {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 24px;
+}
+
+.post-list li + li {
+  border-top: 1px solid var(--color-frame);
+}
+
+.post-list a {
+  flex: 1;
+  min-width: 0;
+  padding: 12px;
+  color: var(--color-ink);
+  font-size: 16px;
+  font-weight: 900;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+.post-list a:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.post-list p {
+  display: flex;
+  flex: 0 0 auto;
+  gap: 10px;
+  margin: 0;
+  padding: 0 12px;
+  color: var(--color-muted);
+  font-size: 12px;
+  font-weight: 700;
 }
 
 .post-index {
@@ -1754,6 +1818,16 @@ html[data-ad-dajim="off"] .studio-banner--after-dajim {
     display: flex;
     align-items: flex-start;
     flex-direction: column;
+  }
+
+  .post-list li {
+    align-items: stretch;
+    flex-direction: column;
+    padding-bottom: 12px;
+  }
+
+  .post-list a {
+    padding-bottom: 0;
   }
 
   .post-card__media {

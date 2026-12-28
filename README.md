@@ -172,6 +172,21 @@ Server setup (not part of theme assets or Git):
 Approval queues, spam classification, threaded staff replies, and robots.txt directive analysis are also outside this first release. SEO checks are
 basic diagnostics, not a search-ranking score or proof of indexation.
 
+## Site owner, structured data and menu
+
+- The theme turns off Ghost's own JSON-LD (`{{ghost_head exclude="schema"}}`), which
+  names an Organization as publisher, and writes its own in
+  `partials/structured-data.hbs`. Every page names one Person,
+  `https://dohyeon.kr/about/#person` (`partials/schema-person.hbs`).
+- `python3 scripts/check-structured-data.py` checks every sitemap URL. It also runs
+  after each deployment. Recheck after a Ghost upgrade.
+- The menu lives in Ghost Admin (Settings > Navigation). The theme only adds the
+  external-link icon to `*.dohyeon.kr` addresses.
+- `/posts/` is a Ghost page with the slug `posts`; `page-posts.hbs` lists every post
+  by title. The home page stays the card feed at `/`, so both keep their own canonical
+  address and `routes.yaml` is unchanged. Ghost 6 returns at most 100 posts for
+  `limit="all"`, so the list needs paging before the 101st post.
+
 ## Generated thumbnails
 
 Posts without a Ghost feature image use the restored Astro thumbnail design:

@@ -89,6 +89,8 @@ jobs:
           persist-credentials: false
       - name: Verify public carousel and weekly ranking
         run: python3 scripts/check-live-carousel.py
+      - name: Verify structured data
+        run: python3 scripts/check-structured-data.py
 
   deploy:
     runs-on: self-hosted
